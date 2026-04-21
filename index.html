@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>আমার দোকান — জারা আহমেদ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;700;900&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+/* ═══════════════════ DESIGN TOKENS ═══════════════════ */
+:root{
+  --rose:#C0392B;--deep:#8B1A10;--gold:#D4A017;--amber:#F0C040;
+  --cream:#FDF6EC;--soft:#FAE8D0;--dark:#1A0800;--muted:#7D5A45;
+  --green:#1E8449;--lgreen:#d5f5e3;--orange:#E67E22;--blue:#2471A3;
+  --purple:#7D3C98;--wa:#25D366;--white:#fff;
+  --border:rgba(26,8,0,.09);--shadow:0 4px 24px rgba(26,8,0,.1);
+  --r:16px;--r-lg:22px;--r-sm:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:rgba(192,57,43,.25);border-radius:3px;}
+
+/* ═══ KEYFRAMES ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideRight{from{transform:translateX(60px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes countPulse{0%,100%{background:rgba(255,255,255,.15)}50%{background:rgba(255,255,255,.28)}}
+@keyframes dotBounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+@keyframes waPop{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}70%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
+@keyframes liveRed{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* ═══ GLOBALS ═══ */
+.fade-up{animation:fadeUp .55s ease both}
+.btn{display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;font-family:'Hind Siliguri',sans-serif;font-weight:700;border-radius:40px;transition:all .2s;}
+.btn-rose{background:var(--rose);color:#fff;padding:11px 26px;font-size:.9rem;box-shadow:0 4px 16px rgba(192,57,43,.32);}
+.btn-rose:hover{background:var(--deep);transform:translateY(-1px);}
+.btn-soft{background:var(--soft);color:var(--dark);padding:10px 22px;font-size:.88rem;border:1.5px solid var(--border);}
+.btn-soft:hover{border-color:var(--rose);color:var(--rose);}
+.btn-green{background:var(--green);color:#fff;padding:11px 26px;font-size:.9rem;box-shadow:0 4px 16px rgba(30,132,73,.3);}
+.btn-green:hover{background:#155f35;transform:translateY(-1px);}
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:700;}
+.b-rose{background:rgba(192,57,43,.1);color:var(--rose);}
+.b-green{background:var(--lgreen);color:var(--green);}
+.b-gold{background:rgba(212,160,23,.15);color:#8a6400;}
+.b-blue{background:rgba(36,113,163,.1);color:var(--blue);}
+.b-purple{background:rgba(125,60,152,.1);color:var(--purple);}
+.sec-label{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:8px;}
+.sec-title{font-family:'Noto Serif Bengali',serif;font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:900;line-height:1.2;margin-bottom:10px;}
+.divider{border:none;border-top:1px solid var(--border);margin:28px 0;}
+
+/* ═══ LAYOUT ═══ */
+.app-shell{display:flex;flex-direction:column;min-height:100vh;}
+.nav{position:fixed;top:0;width:100%;z-index:900;background:rgba(253,246,236,.97);backdrop-filter:blur(16px);border-bottom:1.5px solid rgba(192,57,43,.12);padding:10px 40px;display:flex;align-items:center;gap:16px;box-shadow:0 2px 16px rgba(26,8,0,.06);}
+.nav-logo{display:flex;align-items:center;gap:9px;cursor:pointer;flex-shrink:0;}
+.nl{font-family:'Noto Serif Bengali',serif;font-size:1.35rem;font-weight:900;color:var(--rose);}
+.nl span{color:var(--gold);}
+.nav-menu{display:flex;gap:2px;flex:1;justify-content:center;overflow-x:auto;}
+.nm-btn{padding:7px 14px;border-radius:30px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;font-family:'Hind Siliguri',sans-serif;transition:all .2s;white-space:nowrap;background:transparent;color:var(--muted);}
+.nm-btn.active{background:var(--rose);color:#fff;}
+.nm-btn:not(.active):hover{background:var(--soft);color:var(--dark);}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.nav-icon{position:relative;background:none;border:none;cursor:pointer;font-size:1.1rem;padding:7px;border-radius:10px;transition:background .2s;}
+.nav-icon:hover{background:var(--soft);}
+.nav-dot{position:absolute;top:3px;right:3px;width:8px;height:8px;background:var(--rose);border-radius:50%;border:2px solid var(--cream);animation:pulse 2s infinite;}
+.user-chip{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:30px;padding:5px 12px 5px 5px;cursor:pointer;border:1px solid var(--border);transition:border-color .2s;}
+.user-chip:hover{border-color:var(--rose);}
+.uc-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;color:#fff;}
+.uc-name{font-size:.8rem;font-weight:700;color:var(--dark);}
+.page{padding-top:64px;min-height:100vh;}
+.wrap{padding:32px 40px;}
+
+/* ═══ TOAST ═══ */
+.toasts{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:9px;pointer-events:none;}
+.toast{background:var(--dark);color:#fff;padding:11px 16px;border-radius:14px;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:9px;pointer-events:all;animation:slideRight .35s ease;box-shadow:0 6px 24px rgba(0,0,0,.28);max-width:310px;border-left:3px solid var(--rose);}
+
+/* ═══════════════ HOME ═══════════════ */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px 40px 60px;background:linear-gradient(160deg,var(--cream) 55%,#fae0c8 100%);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-120px;right:-120px;width:660px;height:660px;border-radius:50%;background:radial-gradient(circle,rgba(212,160,23,.18),transparent 70%);}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-60px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(192,57,43,.1),transparent 70%);}
+.hero-text{position:relative;z-index:2;}
+.hero h1{font-family:'Noto Serif Bengali',serif;font-size:clamp(2.4rem,4.5vw,3.9rem);font-weight:900;line-height:1.15;margin-bottom:18px;}
+.hero h1 em{color:var(--rose);font-style:normal;}
+.hero-sub{font-size:1.05rem;color:var(--muted);line-height:1.8;max-width:460px;margin-bottom:30px;}
+.hero-stats{display:flex;gap:32px;padding-top:26px;border-top:1px solid rgba(26,8,0,.1);margin-top:32px;}
+.hs-n{font-family:'Noto Serif Bengali',serif;font-size:1.9rem;font-weight:900;color:var(--rose);}
+.hs-l{font-size:.74rem;color:var(--muted);font-weight:600;margin-top:2px;}
+.hero-visual{position:relative;z-index:2;display:flex;justify-content:center;}
+.card-stack{position:relative;width:330px;height:410px;}
+.hc{position:absolute;border-radius:20px;padding:20px;box-shadow:0 10px 40px rgba(26,8,0,.14);}
+.hc1{width:280px;top:0;left:25px;background:#fff;animation:float 4s ease-in-out infinite;}
+.hc2{width:250px;top:150px;left:0;background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;animation:float 4s ease-in-out infinite .9s;}
+.hc3{width:230px;top:248px;left:90px;background:linear-gradient(135deg,var(--gold),#a07800);color:#fff;animation:float 4s ease-in-out infinite 1.8s;}
+.hc-tag{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;opacity:.6;margin-bottom:5px;}
+.hc-name{font-family:'Noto Serif Bengali',serif;font-size:.95rem;font-weight:700;margin-bottom:3px;}
+.hc-price{font-family:'Noto Serif Bengali',serif;font-size:1.35rem;font-weight:900;margin-top:6px;}
+.hc1 .hc-price{color:var(--rose);}
+.hc2 .hc-price,.hc3 .hc-price{color:rgba(255,255,255,.9);}
+
+/* Products grid */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;}
+.prod-card{background:var(--white);border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:transform .25s,box-shadow .25s;}
+.prod-card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(26,8,0,.12);}
+.pc-img{height:185px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;}
+.pc-fav{position:absolute;top:11px;right:11px;background:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(26,8,0,.12);transition:transform .2s;}
+.pc-fav:hover{transform:scale(1.15);}
+.pc-zero{position:absolute;bottom:10px;left:10px;background:var(--green);color:#fff;font-size:.6rem;font-weight:700;padding:2px 8px;border-radius:10px;}
+.pc-body{padding:14px;}
+.pc-seller{display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:.7rem;color:var(--muted);font-weight:600;}
+.pc-name{font-family:'Noto Serif Bengali',serif;font-size:.93rem;font-weight:700;margin-bottom:3px;line-height:1.3;}
+.pc-cat{font-size:.7rem;color:var(--muted);margin-bottom:9px;}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;}
+.pc-price{font-family:'Noto Serif Bengali',serif;font-size:1.1rem;font-weight:900;color:var(--rose);}
+.pc-stars{font-size:.68rem;color:var(--gold);}
+.pc-add{background:var(--rose);color:#fff;border:none;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:1.1rem;transition:all .2s;}
+.pc-add:hover{background:var(--deep);transform:scale(1.08);}
+
+/* Why us */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.why-card{background:var(--white);border-radius:var(--r-lg);padding:28px 22px;border:1px solid var(--border);transition:transform .25s;}
+.why-card:hover{transform:translateY(-4px);}
+.why-card.hl{border-color:rgba(212,160,23,.35);background:rgba(212,160,23,.05);}
+
+/* CTA */
+.cta-band{background:linear-gradient(135deg,var(--rose) 0%,#7B1F14 100%);border-radius:var(--r-lg);padding:56px 40px;text-align:center;color:#fff;position:relative;overflow:hidden;}
+.cta-band::before{content:'🌸';font-size:18rem;position:absolute;top:-60px;left:-50px;opacity:.05;line-height:1;}
+
+/* ═══════════════ PRODUCTS ═══════════════ */
+.shop-layout{display:flex;}
+.filter-sidebar{width:230px;flex-shrink:0;background:var(--white);border-right:1px solid var(--border);padding:20px 16px;min-height:calc(100vh - 64px);position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;}
+.fs-title{font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:.98rem;margin-bottom:16px;}
+.fs-section{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.fs-section:last-child{border:none;margin:0;padding:0;}
+.fs-sec-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:9px;}
+.fs-opt{display:flex;align-items:center;gap:7px;padding:5px 0;cursor:pointer;font-size:.85rem;transition:color .2s;}
+.fs-opt:hover{color:var(--rose);}
+.fs-chk{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;transition:all .2s;}
+.fs-chk.on{background:var(--rose);border-color:var(--rose);color:#fff;}
+.fs-count{margin-left:auto;font-size:.7rem;color:var(--muted);}
+.prods-area{flex:1;padding:20px 26px;}
+.prods-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.cat-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;}
+.cat-tab{padding:6px 15px;border-radius:20px;font-size:.79rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--muted);transition:all .2s;}
+.cat-tab.active,.cat-tab:hover{background:var(--rose);border-color:var(--rose);color:#fff;}
+.sort-sel{border:1.5px solid var(--border);border-radius:10px;padding:7px 12px;font-family:'Hind Siliguri',sans-serif;font-size:.82rem;outline:none;color:var(--dark);background:#fff;cursor:pointer;}
+
+/* ═══════════════ DETAIL ═══════════════ */
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:24px 40px 56px;max-width:1100px;margin:0 auto;}
+.d-main-img{width:100%;aspect-ratio:1;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:9rem;position:relative;}
+.d-thumbs{display:flex;gap:9px;margin-top:10px;}
+.d-thumb{width:64px;height:64px;border-radius:12px;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.8rem;transition:border-color .2s;}
+.d-thumb.active,.d-thumb:hover{border-color:var(--rose);}
+.d-name{font-family:'Noto Serif Bengali',serif;font-size:1.75rem;font-weight:900;line-height:1.2;margin-bottom:10px;}
+.d-rating{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.price-box{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:16px 20px;margin-bottom:16px;}
+.price-main{font-family:'Noto Serif Bengali',serif;font-size:2.1rem;font-weight:900;color:var(--rose);}
+.color-row{display:flex;gap:8px;margin-bottom:14px;}
+.c-dot{width:28px;height:28px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:border-color .2s;}
+.c-dot.active{border-color:var(--rose);}
+.qty-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.qty-btn{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:1.1rem;cursor:pointer;transition:background .2s;}
+.qty-btn:hover{background:var(--soft);}
+.qty-n{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;font-weight:700;min-width:28px;text-align:center;}
+.d-btns{display:flex;gap:10px;margin-bottom:18px;}
+.d-cart{flex:1;background:var(--soft);color:var(--rose);border:2px solid var(--rose);padding:13px;border-radius:14px;font-family:'Hind Siliguri',sans-serif;font-size:.93rem;font-weight:700;cursor:pointer;transition:background .2s;}
+.d-cart:hover{background:#f5d0b0;}
+.d-buy{flex:1;background:var(--rose);color:#fff;border:none;padding:13px;border-radius:14px;font-family:'Hind Siliguri',sans-serif;font-size:.93rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(192,57,43,.32);transition:all .2s;}
+.d-buy:hover{background:var(--deep);transform:translateY(-1px);}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:18px;}
+.feat-item{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);}
+.tabs-row{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:16px;}
+.t-btn{padding:9px 17px;font-size:.86rem;font-weight:600;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;background:none;border-top:none;border-left:none;border-right:none;font-family:'Hind Siliguri',sans-serif;transition:all .2s;}
+.t-btn.active{color:var(--rose);border-bottom-color:var(--rose);}
+.tab-content{font-size:.86rem;line-height:1.8;color:var(--muted);}
+.seller-box{background:var(--white);border-radius:var(--r-lg);padding:22px;border:1px solid var(--border);margin-top:24px;}
+.sb-top{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.sb-av{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;}
+.sb-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.sbs{text-align:center;background:var(--soft);border-radius:12px;padding:12px 8px;}
+.sbs-n{font-family:'Noto Serif Bengali',serif;font-size:1.2rem;font-weight:900;color:var(--rose);}
+.sbs-l{font-size:.68rem;color:var(--muted);margin-top:2px;}
+.rev-summary{display:flex;align-items:center;gap:28px;background:var(--white);border-radius:var(--r);padding:20px;margin-top:24px;border:1px solid var(--border);}
+.rev-big-n{font-family:'Noto Serif Bengali',serif;font-size:3.5rem;font-weight:900;color:var(--rose);line-height:1;}
+.rev-bar-row{display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+.rbl{font-size:.72rem;width:36px;color:var(--muted);}
+.rbt{flex:1;height:6px;background:rgba(26,8,0,.07);border-radius:3px;overflow:hidden;}
+.rbf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--gold));}
+.rbp{font-size:.7rem;color:var(--muted);width:28px;text-align:right;}
+
+/* ═══════════════ CHECKOUT ═══════════════ */
+.co-layout{display:grid;grid-template-columns:1fr 350px;gap:20px;padding:24px 40px 56px;max-width:1100px;margin:0 auto;}
+.form-block{background:var(--white);border-radius:var(--r-lg);padding:24px;margin-bottom:16px;border:1px solid var(--border);}
+.fb-title{font-family:'Noto Serif Bengali',serif;font-size:1rem;font-weight:900;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.f-full{grid-column:1/-1;}
+.f-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);display:block;margin-bottom:4px;}
+.f-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-family:'Hind Siliguri',sans-serif;font-size:.9rem;color:var(--dark);outline:none;transition:border-color .2s;}
+.f-input:focus{border-color:var(--rose);}
+.pay-opt{border:2px solid var(--border);border-radius:14px;padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .2s;margin-bottom:8px;}
+.pay-opt:hover,.pay-opt.sel{border-color:var(--rose);background:rgba(192,57,43,.04);}
+.pay-radio{width:17px;height:17px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s;}
+.pay-opt.sel .pay-radio{border-color:var(--rose);}
+.pay-dot{width:9px;height:9px;border-radius:50%;background:var(--rose);display:none;}
+.pay-opt.sel .pay-dot{display:block;}
+.pay-logo{width:52px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;color:#fff;flex-shrink:0;}
+.os-card{background:var(--white);border-radius:var(--r-lg);padding:20px;border:1px solid var(--border);position:sticky;top:80px;}
+.os-item{display:flex;align-items:center;gap:10px;margin-bottom:11px;}
+.os-em{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+.os-name{font-size:.84rem;font-weight:600;line-height:1.3;}
+.os-seller{font-size:.7rem;color:var(--muted);}
+.os-price{margin-left:auto;font-family:'Noto Serif Bengali',serif;font-weight:900;color:var(--rose);}
+.os-row{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:6px;color:var(--muted);}
+.os-row strong{color:var(--dark);}
+.os-total{display:flex;justify-content:space-between;font-family:'Noto Serif Bengali',serif;font-size:1.1rem;font-weight:900;}
+.place-btn{width:100%;background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;border:none;padding:14px;border-radius:13px;font-family:'Noto Serif Bengali',serif;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 5px 18px rgba(192,57,43,.35);transition:all .2s;margin-top:12px;}
+.place-btn:hover{transform:translateY(-1px);}
+.zero-box{background:linear-gradient(135deg,var(--green),#145a32);color:#fff;border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:10px;margin:10px 0;font-size:.78rem;}
+
+/* ═══════════════ REGISTER ═══════════════ */
+.reg-layout{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 64px);}
+.reg-left{background:linear-gradient(160deg,var(--dark),#3D1208);padding:44px;display:flex;flex-direction:column;position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;}
+.reg-left::before{content:'🌺';font-size:26rem;position:absolute;right:-60px;bottom:-60px;opacity:.04;line-height:1;}
+.reg-right{padding:44px;overflow-y:auto;background:var(--cream);}
+.reg-inner{max-width:400px;margin:0 auto;}
+.step-ind{display:flex;gap:5px;margin-bottom:28px;}
+.si{height:4px;border-radius:2px;flex:1;transition:background .4s;}
+.si.done{background:var(--green);}
+.si.active{background:var(--rose);}
+.si.wait{background:rgba(26,8,0,.1);}
+.otp-row{display:flex;gap:8px;}
+.otp-box{width:46px;height:50px;border:1.5px solid var(--border);border-radius:10px;text-align:center;font-size:1.35rem;font-weight:700;outline:none;color:var(--dark);transition:border-color .2s;}
+.otp-box:focus{border-color:var(--rose);}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.cat-chk{border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:600;transition:all .2s;}
+.cat-chk.on{border-color:var(--rose);background:rgba(192,57,43,.07);color:var(--rose);}
+.reg-btns{display:flex;gap:9px;margin-top:18px;}
+.reg-back{flex:1;background:transparent;border:1.5px solid var(--border);padding:11px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--muted);}
+.reg-next{flex:2;background:var(--rose);color:#fff;border:none;padding:11px;border-radius:12px;font-family:'Noto Serif Bengali',serif;font-size:.95rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(192,57,43,.3);transition:all .2s;}
+.reg-next:hover{background:var(--deep);transform:translateY(-1px);}
+
+/* ═══════════════ DASHBOARD ═══════════════ */
+.dash-layout{display:flex;min-height:calc(100vh - 64px);}
+.dash-sidebar{width:220px;flex-shrink:0;background:var(--dark);display:flex;flex-direction:column;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;}
+.ds-sec{padding:16px 12px 4px;font-size:.58rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);}
+.ds-item{display:flex;align-items:center;gap:9px;padding:10px 16px;margin:2px 7px;border-radius:10px;cursor:pointer;font-size:.86rem;font-weight:500;color:rgba(255,255,255,.48);transition:all .2s;}
+.ds-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);}
+.ds-item.active{background:rgba(192,57,43,.25);color:#fff;}
+.ds-badge{margin-left:auto;background:var(--rose);color:#fff;font-size:.6rem;font-weight:700;padding:1px 7px;border-radius:10px;}
+.ds-profile{margin-top:auto;padding:13px 16px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:9px;}
+.ds-pav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:900;color:#fff;}
+.ds-pname{font-size:.84rem;font-weight:700;color:#fff;}
+.ds-ploc{font-size:.68rem;color:rgba(255,255,255,.32);}
+.dash-main{flex:1;background:#F0E6D8;}
+.dash-topbar{background:var(--white);padding:13px 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.dash-content{padding:22px 26px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.kpi{background:var(--white);border-radius:var(--r);padding:18px;border:1px solid var(--border);transition:transform .2s;}
+.kpi:hover{transform:translateY(-2px);}
+.kpi.hl{background:linear-gradient(135deg,var(--rose),var(--deep));border:none;}
+.kpi-ic{font-size:1.5rem;margin-bottom:5px;}
+.kpi-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);}
+.kpi.hl .kpi-label{color:rgba(255,255,255,.6);}
+.kpi-val{font-family:'Noto Serif Bengali',serif;font-size:1.8rem;font-weight:900;color:var(--dark);line-height:1;margin:4px 0;}
+.kpi.hl .kpi-val{color:#fff;}
+.kpi-ch{font-size:.73rem;font-weight:700;color:var(--green);}
+.kpi.hl .kpi-ch{color:rgba(255,255,255,.65);}
+.comm-banner{background:linear-gradient(135deg,var(--green),#145a32);border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:20px;}
+.cb-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:5px 16px;border-radius:30px;font-weight:700;font-size:.84rem;}
+.dash-row{display:grid;gap:16px;margin-bottom:20px;}
+.dr-2{grid-template-columns:2fr 1fr;}
+.dr-3{grid-template-columns:1fr 1fr 1fr;}
+.dash-card{background:var(--white);border-radius:var(--r);padding:18px;border:1px solid var(--border);}
+.dc-title{font-family:'Noto Serif Bengali',serif;font-size:.98rem;font-weight:700;margin-bottom:14px;}
+.bar-chart{display:flex;align-items:flex-end;gap:7px;height:130px;}
+.b-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.b-fill{border-radius:5px 5px 0 0;width:100%;cursor:pointer;transition:opacity .2s;}
+.b-fill:hover{opacity:.8;}
+.b-val{font-size:.62rem;font-weight:700;color:var(--muted);}
+.b-lbl{font-size:.62rem;color:var(--muted);}
+.tprod{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid rgba(26,8,0,.05);}
+.tprod:last-child{border-bottom:none;padding-bottom:0;}
+.tp-em{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.tp-price{font-family:'Noto Serif Bengali',serif;font-weight:900;font-size:.9rem;color:var(--rose);}
+.tp-sold{font-size:.68rem;color:var(--muted);}
+.ord-table{width:100%;border-collapse:collapse;}
+.ord-table th{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:0 11px 9px;text-align:left;border-bottom:1px solid var(--border);}
+.ord-table td{padding:10px 11px;font-size:.83rem;border-bottom:1px solid rgba(26,8,0,.04);}
+.ord-table tr:hover td{background:rgba(250,232,208,.25);}
+.s-chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.66rem;font-weight:700;}
+.s-del{background:var(--lgreen);color:var(--green);}
+.s-pro{background:#fef9e7;color:#9a7d0a;}
+.s-pen{background:rgba(192,57,43,.1);color:var(--rose);}
+
+/* ═══════════════ TRACKING ═══════════════ */
+.track-hero{background:linear-gradient(135deg,var(--dark),#3D1208);padding:32px 40px;color:#fff;position:relative;overflow:hidden;}
+.track-hero::before{content:'🌺';font-size:20rem;position:absolute;right:-50px;top:-50px;opacity:.04;line-height:1;}
+.track-search{display:flex;gap:9px;margin-top:18px;max-width:440px;}
+.ti{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:11px 15px;font-family:'Hind Siliguri',sans-serif;font-size:.9rem;color:#fff;outline:none;}
+.ti::placeholder{color:rgba(255,255,255,.4);}
+.track-btn{background:var(--rose);color:#fff;border:none;padding:11px 20px;border-radius:11px;font-family:'Hind Siliguri',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.track-btn:hover{background:var(--deep);}
+.order-card{background:var(--white);border-radius:18px;border:1px solid var(--border);margin:20px 40px;overflow:hidden;box-shadow:var(--shadow);}
+.oc-hdr{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.oc-id{font-family:'Noto Serif Bengali',serif;font-size:1.05rem;font-weight:900;}
+.oc-id span{color:var(--rose);}
+.s-chip-big{padding:6px 14px;border-radius:30px;font-size:.76rem;font-weight:700;}
+.progress-track{padding:26px 30px;}
+.pt-steps{display:flex;align-items:flex-start;position:relative;margin-bottom:28px;}
+.pt-line{position:absolute;top:21px;left:21px;right:21px;height:3px;background:rgba(26,8,0,.07);z-index:0;}
+.pt-line-fill{position:absolute;top:21px;left:21px;height:3px;background:linear-gradient(90deg,var(--green),var(--gold));z-index:1;transition:width 1s ease;}
+.pt-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:2;}
+.pt-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;border:3px solid var(--border);background:var(--white);transition:all .4s;flex-shrink:0;}
+.pt-circle.done{background:var(--green);border-color:var(--green);color:#fff;}
+.pt-circle.cur{background:var(--amber);border-color:var(--gold);color:var(--dark);animation:pulse 2s infinite;}
+.pt-circle.wait{background:var(--white);border-color:rgba(26,8,0,.08);color:rgba(26,8,0,.25);}
+.pt-lbl{font-size:.7rem;font-weight:700;text-align:center;color:var(--muted);line-height:1.4;}
+.deliver-est{background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;border-radius:14px;padding:16px 20px;margin:0 22px 22px;display:flex;align-items:center;gap:14px;}
+.de-date{font-family:'Noto Serif Bengali',serif;font-size:1.2rem;font-weight:900;}
+.tl-wrap{border-top:1px solid var(--border);padding:18px 22px;}
+.tl-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(26,8,0,.04);}
+.tl-item:last-child{border-bottom:none;}
+.tl-dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+
+/* ═══════════════ NOTIFICATIONS ═══════════════ */
+.notif-center{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);overflow:hidden;}
+.nc-hdr{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.nc-filters{display:flex;gap:7px;padding:12px 20px;border-bottom:1px solid var(--border);overflow-x:auto;}
+.nc-filters::-webkit-scrollbar{display:none;}
+.ncf{padding:5px 13px;border-radius:20px;font-size:.74rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--muted);white-space:nowrap;transition:all .2s;}
+.ncf.active,.ncf:hover{background:var(--rose);border-color:var(--rose);color:#fff;}
+.nc-list{max-height:420px;overflow-y:auto;}
+.nc-item{display:flex;gap:12px;padding:13px 20px;border-bottom:1px solid rgba(26,8,0,.04);cursor:pointer;transition:background .2s;position:relative;}
+.nc-item:hover{background:rgba(250,232,208,.4);}
+.nc-item.unread{background:rgba(192,57,43,.04);}
+.nc-item.unread::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rose);border-radius:0 2px 2px 0;}
+.nc-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.nc-ntitle{font-size:.86rem;font-weight:700;margin-bottom:2px;line-height:1.3;}
+.nc-ndesc{font-size:.76rem;color:var(--muted);line-height:1.5;}
+.nc-time{font-size:.66rem;color:var(--muted);white-space:nowrap;flex-shrink:0;margin-top:2px;}
+
+/* ═══════════════ CHAT ═══════════════ */
+.chat-layout{display:grid;grid-template-columns:270px 1fr;height:calc(100vh - 64px);}
+.chat-sidebar{border-right:1px solid var(--border);background:var(--white);display:flex;flex-direction:column;}
+.cs-hdr{padding:16px;border-bottom:1px solid var(--border);}
+.cs-search{width:100%;background:var(--soft);border:none;border-radius:10px;padding:9px 13px;font-family:'Hind Siliguri',sans-serif;font-size:.84rem;outline:none;color:var(--dark);}
+.cs-item{display:flex;gap:11px;padding:13px 16px;cursor:pointer;border-bottom:1px solid rgba(26,8,0,.04);transition:background .15s;}
+.cs-item:hover{background:rgba(250,232,208,.5);}
+.cs-item.active{background:rgba(192,57,43,.07);border-left:3px solid var(--rose);}
+.cs-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;position:relative;}
+.cs-online{position:absolute;bottom:1px;right:1px;width:9px;height:9px;background:var(--green);border-radius:50%;border:2px solid #fff;}
+.cs-name{font-size:.86rem;font-weight:700;margin-bottom:2px;}
+.cs-preview{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;}
+.cs-time{font-size:.63rem;color:var(--muted);white-space:nowrap;}
+.cs-unread{width:17px;height:17px;background:var(--rose);color:#fff;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.chat-window{display:flex;flex-direction:column;}
+.cw-hdr{padding:13px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--white);}
+.cw-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;}
+.cw-name{font-size:.92rem;font-weight:700;}
+.cw-status{font-size:.7rem;color:var(--green);font-weight:600;}
+.cw-msgs{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:11px;background:#faf5ee;}
+.cw-msgs::-webkit-scrollbar{width:4px;}
+.cw-msgs::-webkit-scrollbar-thumb{background:rgba(26,8,0,.1);border-radius:2px;}
+.msg-row{display:flex;gap:7px;animation:fadeUp .3s ease;}
+.msg-row.sent{flex-direction:row-reverse;}
+.m-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:auto;}
+.bubble{max-width:70%;padding:9px 13px;border-radius:16px;font-size:.84rem;line-height:1.6;}
+.bubble.recv{background:var(--white);color:var(--dark);border-radius:4px 16px 16px 16px;box-shadow:0 1px 4px rgba(26,8,0,.07);}
+.bubble.sent{background:var(--rose);color:#fff;border-radius:16px 4px 16px 16px;}
+.m-time{font-size:.6rem;margin-top:3px;display:block;opacity:.55;}
+.msg-row.sent .m-time{text-align:right;}
+.typing-ind{display:flex;gap:4px;align-items:center;padding:9px 13px;background:var(--white);border-radius:4px 16px 16px 16px;width:fit-content;box-shadow:0 1px 4px rgba(26,8,0,.07);}
+.t-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);}
+.t-dot:nth-child(1){animation:dotBounce 1.2s ease infinite;}
+.t-dot:nth-child(2){animation:dotBounce 1.2s ease infinite .2s;}
+.t-dot:nth-child(3){animation:dotBounce 1.2s ease infinite .4s;}
+.cw-input{padding:12px 16px;border-top:1px solid var(--border);background:var(--white);display:flex;gap:8px;align-items:flex-end;}
+.cw-ta{flex:1;background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:9px 13px;font-family:'Hind Siliguri',sans-serif;font-size:.88rem;resize:none;outline:none;color:var(--dark);line-height:1.5;max-height:90px;transition:border-color .2s;}
+.cw-ta:focus{border-color:rgba(192,57,43,.3);}
+.cw-send{background:var(--rose);color:#fff;border:none;width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.cw-send:hover{background:var(--deep);transform:scale(1.05);}
+.qr-row{display:flex;gap:6px;padding:0 16px 8px;flex-wrap:wrap;}
+.qr{background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:5px 13px;font-family:'Hind Siliguri',sans-serif;font-size:.73rem;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s;}
+.qr:hover{border-color:var(--rose);color:var(--rose);}
+
+/* ═══════════════ SEARCH ═══════════════ */
+.search-hero{background:linear-gradient(135deg,var(--rose),var(--deep));padding:28px 40px 22px;}
+.search-bar{display:flex;gap:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 26px rgba(26,8,0,.2);margin-bottom:14px;}
+.sb-icon{padding:0 14px;display:flex;align-items:center;font-size:1.15rem;color:var(--muted);}
+.sb-input{flex:1;border:none;outline:none;padding:14px 0;font-family:'Hind Siliguri',sans-serif;font-size:.96rem;color:var(--dark);}
+.sb-input::placeholder{color:rgba(26,8,0,.3);}
+.sb-go{background:var(--rose);color:#fff;border:none;padding:0 22px;font-family:'Hind Siliguri',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:background .2s;}
+.sb-go:hover{background:var(--deep);}
+.s-chips{display:flex;gap:7px;flex-wrap:wrap;}
+.s-chip-btn{padding:5px 13px;border-radius:20px;font-size:.74rem;font-weight:600;cursor:pointer;border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.8);background:rgba(255,255,255,.12);transition:all .2s;}
+.s-chip-btn:hover{background:rgba(255,255,255,.9);color:var(--rose);border-color:transparent;}
+.filter-bar{background:var(--white);border-bottom:1px solid var(--border);padding:12px 40px;display:flex;gap:8px;overflow-x:auto;align-items:center;}
+.filter-bar::-webkit-scrollbar{display:none;}
+.fp{padding:6px 15px;border-radius:30px;font-size:.78rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--muted);white-space:nowrap;transition:all .2s;}
+.fp.active{background:var(--rose);border-color:var(--rose);color:#fff;}
+.fp:hover:not(.active){border-color:var(--rose);color:var(--rose);}
+.results-hdr{padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px;padding:0 40px 40px;}
+
+/* ═══════════════ AI RECO ═══════════════ */
+.reco-section{padding:28px 40px;}
+.reco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:18px;}
+.reco-card{background:var(--white);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;}
+.reco-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(26,8,0,.1);}
+.reco-card::before{content:'AI পরামর্শ';position:absolute;top:8px;left:8px;background:rgba(125,60,152,.9);color:#fff;font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:8px;z-index:2;letter-spacing:.3px;}
+.reco-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:4rem;}
+.reco-body{padding:12px;}
+.reco-name{font-family:'Noto Serif Bengali',serif;font-size:.86rem;font-weight:700;margin-bottom:3px;line-height:1.3;}
+.reco-meta{font-size:.68rem;color:var(--muted);margin-bottom:8px;}
+.reco-foot{display:flex;align-items:center;justify-content:space-between;}
+.reco-price{font-family:'Noto Serif Bengali',serif;font-size:1rem;font-weight:900;color:var(--rose);}
+.reco-why{font-size:.62rem;color:var(--purple);font-weight:700;background:rgba(125,60,152,.08);padding:2px 7px;border-radius:8px;}
+
+/* ═══════════════ GIFTING ═══════════════ */
+.gift-hero{background:linear-gradient(135deg,#1a0800 0%,#8B1A10 50%,#D4A017 100%);background-size:200% 200%;animation:gradMove 6s ease infinite;padding:32px 40px;color:#fff;border-radius:0;}
+.gift-occasions{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin:20px 0;}
+.go-card{background:var(--white);border-radius:var(--r);padding:20px;text-align:center;cursor:pointer;transition:transform .25s,box-shadow .25s;border:2px solid transparent;}
+.go-card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(26,8,0,.1);}
+.go-card.selected{border-color:var(--rose);background:rgba(192,57,43,.05);}
+.go-emoji{font-size:2.4rem;margin-bottom:8px;display:block;}
+.go-name{font-weight:700;font-size:.88rem;margin-bottom:3px;}
+.go-count{font-size:.72rem;color:var(--muted);}
+.gift-card-builder{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);padding:22px;margin-bottom:22px;}
+.gcb-title{font-family:'Noto Serif Bengali',serif;font-size:1rem;font-weight:900;margin-bottom:16px;}
+.gift-preview{background:linear-gradient(135deg,#fff5ee,#fae8d0);border-radius:14px;padding:20px;margin-top:14px;text-align:center;border:2px dashed rgba(192,57,43,.2);}
+.gp-to{font-size:.75rem;color:var(--muted);margin-bottom:4px;}
+.gp-name{font-family:'Noto Serif Bengali',serif;font-size:1.1rem;font-weight:900;color:var(--rose);margin-bottom:6px;}
+.gp-msg{font-size:.84rem;color:var(--dark);line-height:1.6;font-style:italic;}
+.gp-from{font-size:.72rem;color:var(--muted);margin-top:8px;}
+
+/* ═══════════════ VOICE SEARCH ═══════════════ */
+.voice-hero{background:linear-gradient(135deg,#0f0518 0%,#2d0a4e 100%);border-radius:0;padding:32px 40px;color:#fff;position:relative;overflow:hidden;}
+.voice-hero::before{content:'🎤';font-size:18rem;position:absolute;right:-30px;top:-30px;opacity:.05;}
+.voice-btn{width:120px;height:120px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:3rem;margin:24px auto;transition:all .3s;position:relative;}
+.voice-btn.idle{background:rgba(125,60,152,.25);border:3px solid rgba(125,60,152,.4);}
+.voice-btn.listening{background:rgba(192,57,43,.3);border:3px solid var(--rose);animation:pulse 1s infinite;}
+.voice-btn.listening::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(192,57,43,.3);animation:pulse 1.5s ease infinite;}
+.voice-btn.processing{background:rgba(212,160,23,.25);border:3px solid var(--gold);animation:pulse 1.5s infinite;}
+.voice-result{background:rgba(255,255,255,.1);border-radius:14px;padding:16px 20px;margin:0 40px 20px;min-height:54px;display:flex;align-items:center;justify-content:center;font-size:1rem;font-style:italic;color:rgba(255,255,255,.8);}
+.voice-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:0 40px;}
+.vs-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);padding:6px 14px;border-radius:20px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:'Hind Siliguri',sans-serif;transition:all .2s;}
+.vs-btn:hover{background:rgba(255,255,255,.2);color:#fff;}
+
+/* ═══════════════ LIVE SELLING ═══════════════ */
+.live-layout{display:grid;grid-template-columns:1fr 310px;height:calc(100vh - 64px);}
+.live-stream{background:#1a0800;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.ls-placeholder{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.7);}
+.ls-big-emoji{font-size:8rem;margin-bottom:16px;animation:float 3s ease-in-out infinite;}
+.live-badge{position:absolute;top:16px;left:16px;background:var(--rose);color:#fff;font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:20px;display:flex;align-items:center;gap:6px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:liveRed 1s infinite;}
+.live-views{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.5);color:#fff;font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:20px;}
+.live-product-pin{position:absolute;bottom:60px;left:16px;background:var(--white);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;max-width:240px;box-shadow:0 4px 20px rgba(0,0,0,.3);animation:slideRight .4s ease;}
+.lpp-name{font-size:.82rem;font-weight:700;margin-bottom:2px;}
+.lpp-price{font-family:'Noto Serif Bengali',serif;font-size:.96rem;font-weight:900;color:var(--rose);}
+.live-controls{padding:12px 16px;background:rgba(0,0,0,.6);display:flex;gap:8px;align-items:center;}
+.lc-btn{background:rgba(255,255,255,.15);border:none;color:#fff;padding:8px 16px;border-radius:20px;font-family:'Hind Siliguri',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.lc-btn:hover{background:rgba(255,255,255,.25);}
+.lc-btn.primary{background:var(--rose);}
+.live-chat{background:#fff;display:flex;flex-direction:column;}
+.lc-hdr{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.lc-title{font-family:'Noto Serif Bengali',serif;font-size:.95rem;font-weight:700;}
+.live-msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;}
+.live-msgs::-webkit-scrollbar{width:3px;}
+.lm-item{display:flex;gap:7px;animation:fadeUp .25s ease;}
+.lm-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0;}
+.lm-user{font-size:.72rem;font-weight:700;margin-bottom:1px;}
+.lm-text{font-size:.76rem;color:var(--muted);line-height:1.4;}
+.lm-item.highlight .lm-text{color:var(--rose);font-weight:600;}
+.live-input{padding:11px 14px;border-top:1px solid var(--border);display:flex;gap:8px;}
+.li-ta{flex:1;background:var(--soft);border:none;border-radius:10px;padding:8px 12px;font-family:'Hind Siliguri',sans-serif;font-size:.84rem;outline:none;color:var(--dark);}
+.li-send{background:var(--rose);color:#fff;border:none;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:.88rem;transition:background .2s;flex-shrink:0;}
+.live-products{padding:10px 14px;border-top:1px solid var(--border);}
+.lp-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px;}
+.lp-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(26,8,0,.05);cursor:pointer;}
+.lp-item:last-child{border-bottom:none;}
+.lp-em{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.lp-name{font-size:.76rem;font-weight:600;}
+.lp-price{font-family:'Noto Serif Bengali',serif;font-size:.84rem;font-weight:900;color:var(--rose);}
+.lp-pin{background:var(--soft);border:none;padding:4px 10px;border-radius:10px;font-family:'Hind Siliguri',sans-serif;font-size:.68rem;font-weight:700;cursor:pointer;margin-left:auto;color:var(--muted);}
+.lp-pin:hover{background:var(--rose);color:#fff;}
+
+/* ═══════════════ MODAL ═══════════════ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(26,8,0,.65);z-index:1000;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;animation:fadeIn .2s ease;}
+.modal-box{background:#fff;border-radius:22px;padding:36px;max-width:400px;width:90%;animation:popIn .3s ease;text-align:center;}
+.modal-ic{font-size:4rem;display:block;margin-bottom:14px;}
+.modal-title{font-family:'Noto Serif Bengali',serif;font-size:1.5rem;font-weight:900;margin-bottom:8px;}
+.modal-sub{font-size:.86rem;color:var(--muted);line-height:1.75;margin-bottom:18px;}
+.modal-info{background:var(--soft);border-radius:12px;padding:13px;margin-bottom:18px;font-size:.84rem;}
+.modal-info strong{color:var(--rose);}
+
+/* FOOTER */
+.footer{background:var(--dark);color:rgba(255,255,255,.4);padding:48px 40px;text-align:center;}
+.footer-logo{font-family:'Noto Serif Bengali',serif;font-size:1.7rem;font-weight:900;color:var(--rose);margin-bottom:5px;}
+.footer-logo span{color:var(--gold);}
+.footer-links{display:flex;justify-content:center;gap:22px;list-style:none;margin:18px 0;flex-wrap:wrap;}
+.footer-links a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.82rem;cursor:pointer;transition:color .2s;}
+.footer-links a:hover{color:var(--amber);}
+.footer-bottom{font-size:.74rem;border-top:1px solid rgba(255,255,255,.07);padding-top:18px;margin-top:16px;}
+
+@media(max-width:900px){
+  .nav{padding:10px 16px;}.nav-menu{display:none;}
+  .hero{grid-template-columns:1fr;padding:90px 16px 50px;}.hero-visual{display:none;}
+  .shop-layout{flex-direction:column;}.filter-sidebar{display:none;}
+  .prods-area{padding:16px;}
+  .detail-layout{grid-template-columns:1fr;padding:16px 16px 40px;}
+  .co-layout{grid-template-columns:1fr;padding:16px 16px 40px;}
+  .reg-layout{grid-template-columns:1fr;}.reg-left{display:none;}
+  .dash-layout{flex-direction:column;}.dash-sidebar{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;}
+  .ds-sec{display:none;}
+  .dash-content{padding:14px;}
+  .kpi-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .dr-2,.dr-3{grid-template-columns:1fr;}
+  .order-card{margin:14px 16px;}
+  .chat-layout{grid-template-columns:1fr;}.chat-sidebar{display:none;}
+  .live-layout{grid-template-columns:1fr;}
+  .results-grid,.reco-grid,.gift-occasions{grid-template-columns:repeat(2,1fr);}
+  .wrap,.track-hero,.search-hero,.reco-section,.filter-bar,.results-hdr,.results-grid,.voice-suggestions,.voice-result{padding-left:16px;padding-right:16px;}
+  .footer{padding:36px 16px;}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const {useState,useEffect,useRef,useCallback,useMemo} = React;
+
+/* ══ USER ══ */
+const USER = {name:'জারা আহমেদ',nameEn:'Zara Ahmed',shop:'জারার হস্তশিল্প ঘর',district:'ঢাকা',avatar:'জা'};
+
+/* ══ DATA ══ */
+const CATS = ['সব','হস্তশিল্প','রান্না','পোশাক','সৌন্দর্য','অর্গানিক','গৃহসজ্জা'];
+const PRODS = [
+  {id:1,name:'হাতে বোনা নকশিকাঁথা ওড়না',cat:'হস্তশিল্প',emoji:'🧣',bg:'#fde8e8',price:850,seller:'ফাতেমা বেগম',loc:'রাজশাহী',stars:4.9,sold:186,desc:'রাজশাহীর ঐতিহ্যবাহী নকশিকাঁথা। হাতে সূচের কাজ, ১০০% সুতি।'},
+  {id:2,name:'সুন্দরবনের খাঁটি মধু ৫০০গ্রাম',cat:'অর্গানিক',emoji:'🍯',bg:'#fdf3e8',price:680,seller:'আমিনা খাতুন',loc:'খুলনা',stars:4.8,sold:212,desc:'সুন্দরবন থেকে সংগ্রহ করা বিশুদ্ধ প্রাকৃতিক মধু।'},
+  {id:3,name:'হাতে তৈরি জামদানি শাড়ি',cat:'পোশাক',emoji:'👗',bg:'#f3e8fd',price:2400,seller:'রিনা আক্তার',loc:'ঢাকা',stars:5.0,sold:47,desc:'ঢাকাই জামদানির হাতে বোনা শাড়ি। উৎসবের জন্য আদর্শ।'},
+  {id:4,name:'হারবাল নিম তুলসী ক্রিম',cat:'সৌন্দর্য',emoji:'🧴',bg:'#edf8ed',price:350,seller:'নাসরিন সুলতানা',loc:'চট্টগ্রাম',stars:4.6,sold:93,desc:'১০০% প্রাকৃতিক। নিম ও তুলসী পাতার নির্যাস।'},
+  {id:5,name:'ঘরে তৈরি মশলার প্যাকেট',cat:'রান্না',emoji:'🌶️',bg:'#fde8f3',price:280,seller:'সাবিনা ইয়াসমিন',loc:'সিলেট',stars:4.9,sold:178,desc:'সিলেটের বিখ্যাত মশলার মিশ্রণ।'},
+  {id:6,name:'মাটির হাতের ফুলদানি',cat:'গৃহসজ্জা',emoji:'🪴',bg:'#e8fdfc',price:450,seller:'মর্জিনা বেগম',loc:'ময়মনসিংহ',stars:4.7,sold:34,desc:'হাতে গড়া মাটির ফুলদানি। প্রতিটি পিস অনন্য।'},
+  {id:7,name:'গোলাপজলের হারবাল টোনার',cat:'সৌন্দর্য',emoji:'🌸',bg:'#fde8f3',price:290,seller:'হাসিনা পারভীন',loc:'নারায়ণগঞ্জ',stars:4.8,sold:112,desc:'গোলাপ পাপড়ি থেকে তৈরি প্রাকৃতিক টোনার।'},
+  {id:8,name:'অর্গানিক সরিষার তেল ১লি',cat:'অর্গানিক',emoji:'🫙',bg:'#fdf8e8',price:380,seller:'মমতা বেগম',loc:'রংপুর',stars:4.9,sold:203,desc:'ঘানিতে ভাঙা খাঁটি সরিষার তেল।'},
+  {id:9,name:'পাটের হাতের ব্যাগ',cat:'হস্তশিল্প',emoji:'🪡',bg:'#fde8e8',price:550,seller:'শামিমা বেগম',loc:'কুমিল্লা',stars:4.5,sold:67,desc:'পাট থেকে হাতে বোনা পরিবেশবান্ধব ব্যাগ।'},
+  {id:10,name:'ঘরের তৈরি মিষ্টি পিঠা',cat:'রান্না',emoji:'🧁',bg:'#fdf3e8',price:320,seller:'তাসলিমা আক্তার',loc:'বরিশাল',stars:4.9,sold:145,desc:'বরিশালের ঐতিহ্যবাহী পিঠা। তাজা ও সুস্বাদু।'},
+  {id:11,name:'নকশি কাজের কুশন কভার',cat:'গৃহসজ্জা',emoji:'🎀',bg:'#e8f4fd',price:420,seller:'রেহানা বেগম',loc:'রাজশাহী',stars:4.7,sold:56,desc:'হাতে নকশা করা কুশন কভার।'},
+  {id:12,name:'হাতের কাজের সালোয়ার কামিজ',cat:'পোশাক',emoji:'👘',bg:'#f3e8fd',price:1800,seller:'শিরিন আক্তার',loc:'ঢাকা',stars:4.8,sold:29,desc:'হাতে এম্ব্রয়ডারি করা বাংলাদেশি পোশাক।'},
+];
+
+const CONVOS = [
+  {id:1,name:'ফাতেমা বেগম',emoji:'👩',bg:'#fde8e8',online:true,unread:2,lastMsg:'জি, আগামীকাল পাঠিয়ে দেব',time:'১ মিনিট',msgs:[
+    {id:1,from:'seller',text:'আস্সালামু আলাইকুম! কেমন আছেন?',time:'১০:৩০'},
+    {id:2,from:'buyer',text:'ওয়ালাইকুম আস্সালাম! ভালো আছি। আমার অর্ডার কবে যাবে?',time:'১০:৩১'},
+    {id:3,from:'seller',text:'আপনার ওড়নাটি আজ বিকেলে পাঠাও কুরিয়ারে দিয়ে দেব।',time:'১০:৩৫'},
+    {id:4,from:'buyer',text:'অনেক ধন্যবাদ! লাল রঙে পাওয়া যাবে?',time:'১০:৩৮'},
+    {id:5,from:'seller',text:'জি, আগামীকাল পাঠিয়ে দেব',time:'১০:৩৯'},
+  ]},
+  {id:2,name:'আমিনা খাতুন',emoji:'👩‍🍳',bg:'#fdf3e8',online:false,unread:0,lastMsg:'ডেলিভারি সম্পন্ন হয়েছে',time:'গতকাল',msgs:[
+    {id:1,from:'seller',text:'আপনার মধু কালকের মধ্যে পাঠানো হবে!',time:'গতকাল ৯:০০'},
+    {id:2,from:'buyer',text:'ঠিক আছে, ধন্যবাদ!',time:'গতকাল ৯:০৫'},
+    {id:3,from:'seller',text:'ডেলিভারি সম্পন্ন হয়েছে',time:'গতকাল ২:৩০'},
+  ]},
+  {id:3,name:'নাসরিন সুলতানা',emoji:'👩‍💼',bg:'#edf8ed',online:true,unread:1,lastMsg:'হ্যাঁ, প্রাকৃতিক উপাদানে তৈরি',time:'২ ঘণ্টা',msgs:[
+    {id:1,from:'buyer',text:'ক্রিমটি কি ত্বকের জন্য নিরাপদ?',time:'৮:০০'},
+    {id:2,from:'seller',text:'হ্যাঁ, প্রাকৃতিক উপাদানে তৈরি',time:'৮:০৫'},
+  ]},
+];
+
+const NOTIFS = [
+  {id:1,type:'order',icon:'📦',bg:'#fdf3e8',title:'আপনার অর্ডার রওনা হয়েছে!',desc:'নকশিকাঁথা ওড়না (AD-4568) ঢাকার পথে। ২ দিনে পৌঁছাবে।',time:'১ মিনিট',unread:true},
+  {id:2,type:'price',icon:'🏷️',bg:'#fde8e8',title:'পছন্দের পণ্যে দাম কমেছে!',desc:'জামদানি শাড়ি ৳২,৪০০ → ৳১,৯৯৯ — সীমিত সময়',time:'৩০ মি.',unread:true},
+  {id:3,type:'seller',icon:'🌺',bg:'#fde8f3',title:'নতুন পণ্য যোগ হয়েছে!',desc:'ফাতেমা বেগম ৩টি নতুন পণ্য যোগ করেছেন',time:'২ ঘণ্টা',unread:false},
+  {id:4,type:'review',icon:'⭐',bg:'#fdf8e8',title:'রিভিউর উত্তর এসেছে',desc:'"ধন্যবাদ আপনার মতামতের জন্য!" — নাসরিন সুলতানা',time:'৫ ঘণ্টা',unread:false},
+  {id:5,type:'promo',icon:'🎉',bg:'#edf8ed',title:'ঈদ সেল শুরু হয়েছে!',desc:'হস্তশিল্পে ২০% ছাড় — আজ রাত পর্যন্ত',time:'কাল',unread:false},
+];
+
+const ORDERS_DATA = [
+  {id:'AD-4568',prod:'নকশিকাঁথা ওড়না',emoji:'🧣',bg:'#fde8e8',price:'৳৮৫০',buyer:'সুমাইয়া আক্তার',loc:'ঢাকা',status:'shipped',stage:3},
+  {id:'AD-4565',prod:'সুন্দরবনের মধু',emoji:'🍯',bg:'#fdf3e8',price:'৳৬৮০',buyer:'রেহানা পারভীন',loc:'সিলেট',status:'delivered',stage:4},
+  {id:'AD-4561',prod:'হারবাল ক্রিম',emoji:'🧴',bg:'#edf8ed',price:'৳৩৫০',buyer:'নাসরিন',loc:'চট্টগ্রাম',status:'processing',stage:1},
+];
+
+const LIVE_MSGS_INIT = [
+  {id:1,user:'সুমাইয়া',emoji:'👩',bg:'#fde8e8',text:'এই ওড়নাটা কত সুন্দর! 😍',highlight:false},
+  {id:2,user:'রেহানা',emoji:'👩‍🍳',bg:'#fdf3e8',text:'দাম কি একটু কমবে?',highlight:false},
+  {id:3,user:'আমিনা',emoji:'👩‍💼',bg:'#edf8ed',text:'১টা অর্ডার করলাম! 🛒',highlight:true},
+  {id:4,user:'তাসলিমা',emoji:'👩',bg:'#f3e8fd',text:'লাইভে আসার জন্য ধন্যবাদ 🌺',highlight:false},
+];
+
+const GIFT_OCCASIONS = [
+  {id:1,emoji:'🌙',name:'ঈদ উপহার',count:'৪৫টি পণ্য'},
+  {id:2,emoji:'💍',name:'বিয়ের উপহার',count:'৬২টি পণ্য'},
+  {id:3,emoji:'🎂',name:'জন্মদিনের উপহার',count:'৩৮টি পণ্য'},
+  {id:4,emoji:'👶',name:'নবজাতক উপহার',count:'২৪টি পণ্য'},
+  {id:5,emoji:'🌸',name:'মায়ের দিন',count:'৪১টি পণ্য'},
+  {id:6,emoji:'🎓',name:'গ্র্যাজুয়েশন',count:'১৯টি পণ্য'},
+];
+
+/* ══ HELPERS ══ */
+function Logo({size=34}){
+  return <svg width={size} height={size} viewBox="0 0 42 42" fill="none">
+    <circle cx="21" cy="21" r="21" fill="#C0392B"/>
+    {[0,60,120,180,240,300].map(r=><ellipse key={r} cx="21" cy="12" rx="3.5" ry="6" fill="#F0C040" opacity=".9" transform={r?`rotate(${r} 21 21)`:undefined}/>)}
+    <circle cx="21" cy="21" r="5.5" fill="#fff"/>
+    <text x="21" y="25" textAnchor="middle" fontSize="7" fontFamily="serif" fontWeight="900" fill="#C0392B">জা</text>
+  </svg>;
+}
+
+function useToast(){
+  const [toasts,setToasts]=useState([]);
+  const show=useCallback((msg,icon='✅')=>{
+    const id=Date.now()+Math.random();
+    setToasts(p=>[...p,{id,msg,icon}]);
+    setTimeout(()=>setToasts(p=>p.filter(t=>t.id!==id)),3000);
+  },[]);
+  return {toasts,show};
+}
+
+function Toasts({toasts}){
+  return <div className="toasts">
+    {toasts.map(t=><div key={t.id} className="toast"><span style={{fontSize:'1.1rem'}}>{t.icon}</span>{t.msg}</div>)}
+  </div>;
+}
+
+/* ══ PRODUCT CARD ══ */
+function ProdCard({prod,onView,onAdd,fav,onFav}){
+  return <div className="prod-card" onClick={()=>onView(prod)}>
+    <div className="pc-img" style={{background:prod.bg}}>
+      <span style={{fontSize:'5rem'}}>{prod.emoji}</span>
+      <button className="pc-fav" onClick={e=>{e.stopPropagation();onFav(prod.id);}}>{fav?'❤️':'🤍'}</button>
+      <div className="pc-zero">✓ ০% কমিশন</div>
+    </div>
+    <div className="pc-body">
+      <div className="pc-seller"><span>👩</span>{prod.seller}<span style={{color:'var(--green)'}}>✓</span></div>
+      <div className="pc-name">{prod.name}</div>
+      <div className="pc-cat">{prod.cat} · {prod.loc}</div>
+      <div className="pc-foot">
+        <div><div className="pc-price">৳{prod.price}</div><div className="pc-stars">{'★'.repeat(Math.floor(prod.stars))} {prod.stars}</div></div>
+        <button className="pc-add" onClick={e=>{e.stopPropagation();onAdd(prod);}}>+</button>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══ HOME ══ */
+function Home({setPage,setViewProd,onAdd,cart,favs,onFav}){
+  return <div className="page">
+    {/* Hero */}
+    <section className="hero">
+      <div className="hero-text fade-up">
+        <div className="badge b-rose" style={{marginBottom:'18px'}}>🌺 শূন্য কমিশন · নারী উদ্যোক্তাদের মার্কেটপ্লেস</div>
+        <h1>আপনার দোকান,<br/><em>আপনার স্বপ্ন,</em><br/>আপনার আয়।</h1>
+        <p className="hero-sub">বাংলাদেশের প্রথম শূন্য কমিশনের মার্কেটপ্লেস। নারী উদ্যোক্তারা পণ্য বিক্রি করেন, সম্পূর্ণ আয় নিজেরাই পান।</p>
+        <div style={{display:'flex',gap:'12px',flexWrap:'wrap'}}>
+          <button className="btn btn-rose" onClick={()=>{setPage('register');window.scrollTo(0,0);}}>বিনামূল্যে দোকান খুলুন →</button>
+          <button className="btn btn-soft" onClick={()=>{setPage('products');window.scrollTo(0,0);}}>পণ্য দেখুন</button>
+        </div>
+        <div className="hero-stats">
+          {[['০%','কমিশন নেই'],['৳০','চার্জ নেই'],['৬৪+','জেলায় ডেলিভারি']].map(([n,l])=>(
+            <div key={l}><div className="hs-n">{n}</div><div className="hs-l">{l}</div></div>
+          ))}
+        </div>
+      </div>
+      <div className="hero-visual">
+        <div className="card-stack">
+          {[
+            {cls:'hc1',tag:'🧣 হস্তশিল্প',name:'নকশিকাঁথা ওড়না',sub:'ফাতেমা বেগম, রাজশাহী',price:'৳৮৫০',extra:<span className="badge b-green" style={{marginTop:'6px'}}>✓ ০% কমিশন</span>},
+            {cls:'hc2',tag:'🍯 অর্গানিক',name:'সুন্দরবনের মধু',sub:'আমিনা খাতুন, খুলনা',price:'৳৬৮০'},
+            {cls:'hc3',tag:'👗 পোশাক',name:'জামদানি শাড়ি',price:'৳২,৪০০'},
+          ].map(c=>(
+            <div key={c.cls} className={`hc ${c.cls}`}>
+              <div className="hc-tag">{c.tag}</div>
+              <div className="hc-name">{c.name}</div>
+              {c.sub && <div style={{fontSize:'.73rem',opacity:.65}}>{c.sub}</div>}
+              <div className="hc-price">{c.price}</div>
+              {c.extra}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Featured Products */}
+    <section className="wrap">
+      <div className="sec-label">জনপ্রিয় পণ্য</div>
+      <div className="sec-title">নারীর হাতে তৈরি সেরা পণ্যগুলো</div>
+      <div className="prod-grid" style={{marginTop:'20px'}}>
+        {PRODS.slice(0,8).map(p=><ProdCard key={p.id} prod={p} onView={prod=>{setViewProd(prod);setPage('detail');window.scrollTo(0,0);}} onAdd={onAdd} fav={favs.includes(p.id)} onFav={onFav}/>)}
+      </div>
+      <div style={{textAlign:'center',marginTop:'28px'}}>
+        <button className="btn btn-rose" onClick={()=>{setPage('products');window.scrollTo(0,0);}}>সব পণ্য দেখুন →</button>
+      </div>
+    </section>
+
+    {/* Why */}
+    <section className="wrap" style={{background:'var(--dark)'}}>
+      <div className="sec-label" style={{color:'var(--amber)'}}>কেন আমার দোকান</div>
+      <div className="sec-title" style={{color:'#fff'}}>শোষণ নয়, ক্ষমতায়নের জন্য</div>
+      <div className="why-grid" style={{marginTop:'32px'}}>
+        {[
+          {icon:'💸',title:'চিরকাল শূন্য কমিশন',desc:'আপনার বিক্রির প্রতিটি টাকা সরাসরি আপনার কাছে। কোনো কাটা নেই।',hl:true},
+          {icon:'🛒',title:'সহজ দোকান খোলা',desc:'মোবাইল ফোন থেকে মিনিটের মধ্যে দোকান চালু করুন।',hl:false},
+          {icon:'📲',title:'WhatsApp শেয়ারিং',desc:'এক ক্লিকে WhatsApp-এ পণ্য শেয়ার করুন — ফ্রি মার্কেটিং।',hl:false},
+          {icon:'⚡',title:'ফ্ল্যাশ সেল ক্যাম্পেইন',desc:'ঈদ, পহেলা বৈশাখে বিশেষ সেল — বিক্রি দ্বিগুণ করুন।',hl:false},
+          {icon:'✨',title:'AI ছবি উন্নতি',desc:'ফোনের ছবি পেশাদার পণ্য ফটোতে রূপান্তর করুন স্বয়ংক্রিয়ভাবে।',hl:false},
+          {icon:'🤝',title:'প্রশিক্ষণ ও মেন্টরশিপ',desc:'বিনামূল্যে ব্যবসায়িক প্রশিক্ষণ পান। কোনো প্রতিযোগী দেয় না।',hl:false},
+        ].map(w=>(
+          <div key={w.title} className={`why-card ${w.hl?'hl':''}`} style={{background:w.hl?'rgba(212,160,23,.08)':'rgba(255,255,255,.04)',border:`1px solid ${w.hl?'rgba(212,160,23,.35)':'rgba(255,255,255,.08)'}`}}>
+            <div style={{fontSize:'2rem',marginBottom:'12px'}}>{w.icon}</div>
+            <h3 style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.05rem',fontWeight:700,marginBottom:'7px',color:w.hl?'var(--amber)':'#fff'}}>{w.title}</h3>
+            <p style={{fontSize:'.84rem',color:'rgba(255,255,255,.45)',lineHeight:1.7}}>{w.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* CTA */}
+    <section className="wrap">
+      <div className="cta-band">
+        <h2 style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'clamp(1.8rem,3vw,2.6rem)',fontWeight:900,marginBottom:'12px'}}>আপনার দোকান। আপনার নিয়ম।<br/>আপনার পূর্ণ আয়। 🌺</h2>
+        <p style={{fontSize:'1rem',opacity:.85,marginBottom:'24px'}}>হাজারো নারী ইতিমধ্যে আমার দোকানে স্বপ্ন গড়ছেন।</p>
+        <button style={{background:'#fff',color:'var(--rose)',border:'none',padding:'13px 34px',borderRadius:'40px',fontFamily:'Hind Siliguri,sans-serif',fontWeight:700,fontSize:'.96rem',cursor:'pointer',boxShadow:'0 5px 18px rgba(0,0,0,.2)',transition:'all .2s'}} onClick={()=>{setPage('register');window.scrollTo(0,0);}}>
+          আজই বিনামূল্যে যোগ দিন →
+        </button>
+        <div style={{marginTop:'12px',fontSize:'.78rem',opacity:.55}}>কোনো কমিশন নয় · কোনো ক্রেডিট কার্ড নয় · কোনো ফাঁদ নয়</div>
+      </div>
+    </section>
+
+    {/* Footer */}
+    <footer className="footer">
+      <div className="footer-logo">আমার <span>দোকান</span></div>
+      <div style={{fontSize:'.82rem',marginBottom:'4px'}}>বাংলাদেশের নারী উদ্যোক্তাদের শূন্য কমিশনের মার্কেটপ্লেস 🌺</div>
+      <ul className="footer-links">{['আমাদের সম্পর্কে','বিক্রেতা','ক্রেতা','সম্প্রদায়','সাহায্য','যোগাযোগ'].map(l=><li key={l}><a>{l}</a></li>)}</ul>
+      <div className="footer-bottom">© ২০২৬ আমার দোকান · {USER.name} · বাংলাদেশের প্রতিটি নারীর জন্য ❤️</div>
+    </footer>
+  </div>;
+}
+
+/* ══ PRODUCTS ══ */
+function Products({setPage,setViewProd,onAdd,favs,onFav}){
+  const [cat,setCat]=useState('সব');
+  const [sort,setSort]=useState('জনপ্রিয়');
+  const [filters,setFilters]=useState([]);
+  const filtered=useMemo(()=>{
+    let r=cat==='সব'?PRODS:PRODS.filter(p=>p.cat===cat);
+    return [...r].sort((a,b)=>sort==='কম দাম'?a.price-b.price:sort==='বেশি দাম'?b.price-a.price:b.sold-a.sold);
+  },[cat,sort]);
+  return <div className="page">
+    <div style={{background:'linear-gradient(135deg,var(--rose),var(--deep))',color:'#fff',padding:'36px 40px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+      <div>
+        <h1 style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.85rem',fontWeight:900}}>নারীর হাতে তৈরি পণ্য</h1>
+        <p style={{fontSize:'.88rem',opacity:.8,marginTop:'5px'}}>প্রতিটি ক্রয়ে একজন নারী উদ্যোক্তাকে সরাসরি সহায়তা করুন</p>
+        <div style={{display:'flex',gap:'7px',marginTop:'12px',flexWrap:'wrap'}}>
+          {['✓ ১০০% খাঁটি','✓ যাচাইকৃত বিক্রেতা','🌺 শূন্য কমিশন'].map(b=><div key={b} style={{background:'rgba(255,255,255,.15)',border:'1px solid rgba(255,255,255,.25)',padding:'3px 11px',borderRadius:'20px',fontSize:'.73rem',fontWeight:600}}>{b}</div>)}
+        </div>
+      </div>
+      <div style={{fontSize:'5rem',opacity:.2}}>🌺</div>
+    </div>
+    <div className="shop-layout">
+      <aside className="filter-sidebar">
+        <div className="fs-title">🔍 ফিল্টার</div>
+        <div className="fs-section">
+          <div className="fs-sec-label">বিভাগ</div>
+          {CATS.map(c=><div key={c} className="fs-opt" onClick={()=>setCat(c)}><div className={`fs-chk ${cat===c?'on':''}`}>{cat===c?'✓':''}</div>{c}<span className="fs-count">{c==='সব'?PRODS.length:PRODS.filter(p=>p.cat===c).length}</span></div>)}
+        </div>
+        <div className="fs-section">
+          <div className="fs-sec-label">মূল্য (৳)</div>
+          <div style={{display:'flex',gap:'7px',marginTop:'5px'}}>
+            <input style={{flex:1,border:'1.5px solid var(--border)',borderRadius:'8px',padding:'7px 9px',fontSize:'.8rem',outline:'none',fontFamily:'Hind Siliguri,sans-serif'}} placeholder="সর্বনিম্ন"/>
+            <input style={{flex:1,border:'1.5px solid var(--border)',borderRadius:'8px',padding:'7px 9px',fontSize:'.8rem',outline:'none',fontFamily:'Hind Siliguri,sans-serif'}} placeholder="সর্বোচ্চ"/>
+          </div>
+        </div>
+        <div className="fs-section">
+          <div className="fs-sec-label">রেটিং</div>
+          {['★★★★★','★★★★+','★★★+'].map(r=><div key={r} className="fs-opt"><div className="fs-chk"></div>{r}</div>)}
+        </div>
+      </aside>
+      <div className="prods-area">
+        <div className="prods-top">
+          <span style={{fontSize:'.86rem',color:'var(--muted)'}}><strong style={{color:'var(--dark)'}}>{filtered.length}টি</strong> পণ্য</span>
+          <div style={{display:'flex',alignItems:'center',gap:'7px'}}>
+            <span style={{fontSize:'.8rem',color:'var(--muted)'}}>সাজান:</span>
+            <select className="sort-sel" value={sort} onChange={e=>setSort(e.target.value)}><option>জনপ্রিয়</option><option>কম দাম</option><option>বেশি দাম</option></select>
+          </div>
+        </div>
+        <div className="cat-tabs">
+          {CATS.map(c=><div key={c} className={`cat-tab ${cat===c?'active':''}`} onClick={()=>setCat(c)}>{c}</div>)}
+        </div>
+        <div className="prod-grid">
+          {filtered.map(p=><ProdCard key={p.id} prod={p} onView={prod=>{setViewProd(prod);setPage('detail');window.scrollTo(0,0);}} onAdd={onAdd} fav={favs.includes(p.id)} onFav={onFav}/>)}
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══ DETAIL ══ */
+function Detail({prod,setPage,onAdd,toast}){
+  const [qty,setQty]=useState(1);
+  const [tab,setTab]=useState('desc');
+  const [thumb,setThumb]=useState(0);
+  const [color,setColor]=useState(0);
+  if(!prod) return null;
+  return <div className="page">
+    <div style={{padding:'12px 40px',fontSize:'.78rem',color:'var(--muted)',display:'flex',gap:'5px',background:'var(--white)',borderBottom:'1px solid var(--border)'}}>
+      <span style={{cursor:'pointer',color:'var(--rose)'}} onClick={()=>setPage('home')}>হোম</span> ›
+      <span style={{cursor:'pointer'}} onClick={()=>setPage('products')}>পণ্য</span> ›
+      <span style={{color:'var(--rose)',fontWeight:600}}>{prod.name.substring(0,22)}…</span>
+    </div>
+    <div className="detail-layout">
+      <div>
+        <div className="d-main-img" style={{background:prod.bg}}>
+          <span style={{fontSize:'9rem'}}>{['🧣','🌸','🎨','📦'][thumb]===undefined?prod.emoji:prod.emoji}</span>
+          <div className="badge b-green" style={{position:'absolute',top:'14px',left:'14px'}}>✓ ০% কমিশন</div>
+          <div className="badge b-gold" style={{position:'absolute',top:'14px',right:'14px'}}>সেরা বিক্রেতা</div>
+        </div>
+        <div className="d-thumbs">
+          {[prod.emoji,'🌸','🎨','📦'].map((t,i)=><div key={i} className={`d-thumb ${thumb===i?'active':''}`} style={{background:prod.bg}} onClick={()=>setThumb(i)}>{t}</div>)}
+        </div>
+      </div>
+      <div>
+        <div style={{fontSize:'.68rem',fontWeight:700,letterSpacing:'1.5px',textTransform:'uppercase',color:'var(--rose)',marginBottom:'7px'}}>{prod.cat} · {prod.loc}</div>
+        <div className="d-name">{prod.name}</div>
+        <div className="d-rating">
+          <span style={{color:'var(--gold)',fontSize:'1rem'}}>{'★'.repeat(Math.floor(prod.stars))}</span>
+          <span style={{fontSize:'.83rem',color:'var(--muted)'}}>{prod.stars} ({prod.sold} বিক্রি)</span>
+          <span className="badge b-rose">{prod.sold} sold</span>
+        </div>
+        <div className="price-box">
+          <div className="price-main">৳{prod.price.toLocaleString()}</div>
+          <div style={{display:'flex',alignItems:'center',gap:'6px',fontSize:'.73rem',color:'var(--green)',fontWeight:700,marginTop:'5px'}}>🎉 <span style={{background:'var(--lgreen)',padding:'2px 7px',borderRadius:'9px'}}>বিক্রেতা পান সম্পূর্ণ টাকা</span></div>
+        </div>
+        <div style={{fontSize:'.72rem',fontWeight:700,textTransform:'uppercase',letterSpacing:'.4px',color:'var(--muted)',marginBottom:'7px'}}>রঙ বেছে নিন</div>
+        <div className="color-row">
+          {['#C0392B','#2E86C1','#1E8449','#D4A017','#7D3C98'].map((c,i)=><div key={i} className={`c-dot ${color===i?'active':''}`} style={{background:c}} onClick={()=>setColor(i)}/>)}
+        </div>
+        <div style={{fontSize:'.72rem',fontWeight:700,textTransform:'uppercase',letterSpacing:'.4px',color:'var(--muted)',marginBottom:'7px'}}>পরিমাণ</div>
+        <div className="qty-row">
+          <button className="qty-btn" onClick={()=>setQty(q=>Math.max(1,q-1))}>−</button>
+          <div className="qty-n">{qty}</div>
+          <button className="qty-btn" onClick={()=>setQty(q=>q+1)}>+</button>
+        </div>
+        <div className="d-btns">
+          <button className="d-cart" onClick={()=>{for(let i=0;i<qty;i++)onAdd(prod);toast.show('কার্টে যোগ হয়েছে! 🛒','🛒');}}>🛒 কার্টে রাখুন</button>
+          <button className="d-buy" onClick={()=>{for(let i=0;i<qty;i++)onAdd(prod);setPage('checkout');window.scrollTo(0,0);}}>⚡ এখনই কিনুন</button>
+        </div>
+        <div className="feat-grid">
+          {['🚚 ৩-৫ দিনে ডেলিভারি','↩️ ৭ দিনে ফেরত','💳 বিকাশ/নগদ','🛡️ নিরাপদ কেনাকাটা','✋ হাতে তৈরি','🌺 নারী উদ্যোক্তা'].map(f=><div key={f} className="feat-item"><span>{f.substring(0,2)}</span>{f.substring(2)}</div>)}
+        </div>
+        <div className="tabs-row">
+          {[['desc','বিবরণ'],['spec','বৈশিষ্ট্য'],['ship','ডেলিভারি']].map(([k,l])=><button key={k} className={`t-btn ${tab===k?'active':''}`} onClick={()=>setTab(k)}>{l}</button>)}
+        </div>
+        <div className="tab-content">
+          {tab==='desc' && <p>{prod.desc} প্রতিটি পণ্য হাতে তৈরি বলে সামান্য পার্থক্য থাকতে পারে — এটাই এর সৌন্দর্য।</p>}
+          {tab==='spec' && <div><strong>উপাদান:</strong> ১০০% প্রাকৃতিক<br/><strong>উৎপত্তি:</strong> {prod.loc}, বাংলাদেশ<br/><strong>ওজন:</strong> ২০০–৫০০ গ্রাম</div>}
+          {tab==='ship' && <div><strong>ঢাকা:</strong> ২–৩ দিন (৳৬০)<br/><strong>অন্যান্য:</strong> ৪–৫ দিন (৳১০০)<br/><br/>৭ দিনের মধ্যে ফেরত দেওয়া যাবে।</div>}
+        </div>
+        <div className="seller-box">
+          <div className="sb-top">
+            <div className="sb-av">👩</div>
+            <div>
+              <div style={{fontFamily:'Noto Serif Bengali,serif',fontWeight:900,fontSize:'1.1rem'}}>{prod.seller}</div>
+              <div style={{fontSize:'.78rem',color:'var(--muted)',marginTop:'1px'}}>📍 {prod.loc}</div>
+              <span className="badge b-green" style={{marginTop:'5px'}}>✓ যাচাইকৃত</span>
+            </div>
+            <button className="btn btn-soft" style={{marginLeft:'auto',fontSize:'.8rem',padding:'8px 16px'}}>দোকান দেখুন</button>
+          </div>
+          <div className="sb-stats">
+            {[[prod.sold,'মোট বিক্রি'],[`${prod.stars}★`,'রেটিং'],['১২','পণ্য'],['২ বছর','অভিজ্ঞতা']].map(([n,l])=>(
+              <div key={l} className="sbs"><div className="sbs-n">{n}</div><div className="sbs-l">{l}</div></div>
+            ))}
+          </div>
+        </div>
+        <div className="rev-summary">
+          <div style={{textAlign:'center'}}>
+            <div className="rev-big-n">{prod.stars}</div>
+            <div style={{color:'var(--gold)',fontSize:'1.2rem'}}>{'★'.repeat(Math.floor(prod.stars))}</div>
+            <div style={{fontSize:'.76rem',color:'var(--muted)',marginTop:'3px'}}>{prod.sold} রিভিউ</div>
+          </div>
+          <div style={{flex:1}}>
+            {[[5,88],[4,9],[3,3],[2,0],[1,0]].map(([s,p])=>(
+              <div key={s} className="rev-bar-row">
+                <div className="rbl">{s} ★</div><div className="rbt"><div className="rbf" style={{width:`${p}%`}}/></div><div className="rbp">{p}%</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══ CHECKOUT ══ */
+function Checkout({cart,setPage,clearCart,toast}){
+  const [pay,setPay]=useState('bkash');
+  const [success,setSuccess]=useState(false);
+  const total=cart.reduce((s,i)=>s+i.price,0);
+  const orderNum='AD-'+Math.floor(Math.random()*9000+1000);
+  return <div className="page">
+    {success && (
+      <div className="modal-overlay open">
+        <div className="modal-box">
+          <span className="modal-ic">🎉</span>
+          <div className="modal-title" style={{color:'var(--green)'}}>অর্ডার সফল!</div>
+          <p className="modal-sub">আপনার অর্ডার পাওয়া গেছে। ৩–৫ দিনে পৌঁছাবে।</p>
+          <div className="modal-info">অর্ডার: <strong>#{orderNum}</strong> · মোট: <strong>৳{(total+60).toLocaleString()}</strong></div>
+          <button className="btn btn-rose" style={{width:'100%',justifyContent:'center'}} onClick={()=>{setSuccess(false);clearCart();setPage('tracking');window.scrollTo(0,0);}}>ট্র্যাক করুন 📦</button>
+        </div>
+      </div>
+    )}
+    <div style={{background:'var(--white)',borderBottom:'1px solid var(--border)',padding:'12px 40px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+      <button className="btn btn-soft" style={{fontSize:'.82rem',padding:'7px 16px'}} onClick={()=>setPage('products')}>← পণ্য তালিকা</button>
+      <span className="badge b-green">🔒 নিরাপদ চেকআউট</span>
+    </div>
+    <div className="co-layout">
+      <div>
+        <div className="form-block">
+          <div className="fb-title">🚚 ডেলিভারির তথ্য</div>
+          <div className="f-grid">
+            {[['প্রথম নাম','সুমাইয়া'],['শেষ নাম','আক্তার'],['মোবাইল','০১৭XXXXXXXX'],['ইমেইল (ঐচ্ছিক)','']].map(([l,p])=>(
+              <div key={l}><label className="f-label">{l}</label><input className="f-input" placeholder={p}/></div>
+            ))}
+            <div className="f-full"><label className="f-label">সম্পূর্ণ ঠিকানা</label><input className="f-input" placeholder="বাসা নং, রাস্তা, এলাকা..."/></div>
+            <div><label className="f-label">জেলা</label><select className="f-input">{['জেলা বেছে নিন','ঢাকা','চট্টগ্রাম','সিলেট','রাজশাহী','খুলনা'].map(d=><option key={d}>{d}</option>)}</select></div>
+            <div><label className="f-label">পোস্ট কোড</label><input className="f-input" placeholder="১২০০"/></div>
+          </div>
+        </div>
+        <div className="form-block">
+          <div className="fb-title">💳 পেমেন্ট পদ্ধতি</div>
+          {[{id:'bkash',color:'#E2136E',label:'বিকাশ',sub:'মোবাইল ব্যাংকিং'},{id:'nagad',color:'#F7941D',label:'নগদ',sub:'ডাক বিভাগ'},{id:'card',color:'#1A56DB',label:'কার্ড',sub:'Visa / Mastercard'},{id:'cod',color:'var(--green)',label:'COD',sub:'ডেলিভারিতে টাকা'}].map(pm=>(
+            <div key={pm.id} className={`pay-opt ${pay===pm.id?'sel':''}`} onClick={()=>setPay(pm.id)}>
+              <div className="pay-radio"><div className="pay-dot"/></div>
+              <div className="pay-logo" style={{background:pm.color}}><span style={{fontSize:'.68rem',fontWeight:900}}>{pm.label}</span></div>
+              <div><div style={{fontWeight:700,fontSize:'.88rem'}}>{pm.label}</div><div style={{fontSize:'.72rem',color:'var(--muted)'}}>{pm.sub}</div></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <div className="os-card">
+          <div style={{fontFamily:'Noto Serif Bengali,serif',fontWeight:900,fontSize:'1rem',marginBottom:'14px'}}>অর্ডার সারসংক্ষেপ</div>
+          {cart.length===0 ? <div style={{textAlign:'center',color:'var(--muted)',padding:'20px',fontSize:'.86rem'}}>কার্ট খালি। <span style={{color:'var(--rose)',cursor:'pointer',fontWeight:600}} onClick={()=>setPage('products')}>পণ্য দেখুন →</span></div>
+          : cart.slice(0,4).map((item,i)=>(
+            <div key={i} className="os-item">
+              <div className="os-em" style={{background:item.bg}}>{item.emoji}</div>
+              <div><div className="os-name">{item.name.substring(0,26)}{item.name.length>26?'…':''}</div><div className="os-seller">{item.seller}</div></div>
+              <div className="os-price">৳{item.price}</div>
+            </div>
+          ))}
+          <div className="divider"/>
+          <div className="os-row"><span>পণ্যের মোট</span><strong>৳{total.toLocaleString()}</strong></div>
+          <div className="os-row"><span>ডেলিভারি</span><strong>৳৬০</strong></div>
+          <div className="os-row" style={{color:'var(--green)'}}><span>কমিশন</span><strong>৳০ 🎉</strong></div>
+          <div className="divider"/>
+          <div className="os-total"><span>সর্বমোট</span><span style={{color:'var(--rose)'}}>৳{(total+60).toLocaleString()}</span></div>
+          <div className="zero-box"><span style={{fontSize:'1.2rem'}}>🌺</span><div><strong style={{display:'block',fontWeight:700}}>শূন্য কমিশন গ্যারান্টি</strong><span style={{opacity:.8}}>পুরো টাকা সরাসরি বিক্রেতার কাছে</span></div></div>
+          <button className="place-btn" onClick={()=>setSuccess(true)}>অর্ডার নিশ্চিত করুন →</button>
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══ REGISTER ══ */
+function Register({setPage,toast}){
+  const [step,setStep]=useState(1);
+  const [cats,setCats]=useState([]);
+  const REG_CATS=['🧣 হস্তশিল্প','🍽️ রান্না','👗 পোশাক','💄 সৌন্দর্য','🌿 অর্গানিক','🏠 গৃহসজ্জা'];
+  return <div className="page">
+    <div className="reg-layout">
+      <div className="reg-left">
+        <div style={{display:'flex',alignItems:'center',gap:'9px',marginBottom:'36px'}}><Logo size={38}/><div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.3rem',fontWeight:900,color:'var(--rose)'}}>আমার <span style={{color:'var(--gold)'}}>দোকান</span></div></div>
+        <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.9rem',fontWeight:900,color:'#fff',lineHeight:1.25,marginBottom:'14px'}}>আপনার স্বপ্নের<br/>দোকান শুরু করুন<br/><span style={{color:'var(--amber)'}}>আজই। বিনামূল্যে।</span></div>
+        <div style={{fontSize:'.88rem',color:'rgba(255,255,255,.48)',lineHeight:1.8,marginBottom:'32px'}}>বাংলাদেশের হাজারো নারী ইতিমধ্যে তাদের পণ্য বিক্রি করে আয় করছেন।</div>
+        {[['💸','কোনো কমিশন নয় — চিরকাল','আপনার প্রতিটি টাকা আপনার'],['⚡','মিনিটের মধ্যে শুরু','শুধু ফোন নম্বর দিয়ে'],['🚚','৬৪ জেলায় ডেলিভারি','আমরা সামলে নিই'],['📱','ফোন থেকে পরিচালনা','সব কিছু বাংলায়']].map(([ic,t,s])=>(
+          <div key={t} style={{display:'flex',gap:'11px',marginBottom:'14px'}}>
+            <span style={{fontSize:'1.2rem'}}>{ic}</span>
+            <div><strong style={{display:'block',fontSize:'.88rem',color:'#fff',marginBottom:'1px'}}>{t}</strong><span style={{fontSize:'.75rem',color:'rgba(255,255,255,.38)'}}>{s}</span></div>
+          </div>
+        ))}
+        <div style={{marginTop:'auto',paddingTop:'24px',borderTop:'1px solid rgba(255,255,255,.1)'}}>
+          <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.4rem',fontWeight:900,color:'var(--amber)'}}>৮,৪০০+</div>
+          <div style={{fontSize:'.74rem',color:'rgba(255,255,255,.38)',marginTop:'1px'}}>নারী উদ্যোক্তা ইতিমধ্যে যোগ দিয়েছেন</div>
+        </div>
+      </div>
+      <div className="reg-right">
+        <div className="reg-inner">
+          <div className="step-ind">{[1,2,3,4].map(s=><div key={s} className={`si ${s<step?'done':s===step?'active':'wait'}`}/>)}</div>
+          {step===1 && <div style={{animation:'fadeUp .4s ease'}}>
+            <div style={{fontSize:'.68rem',fontWeight:700,letterSpacing:'1.5px',textTransform:'uppercase',color:'var(--rose)',marginBottom:'5px'}}>ধাপ ১ / ৪</div>
+            <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.55rem',fontWeight:900,marginBottom:'5px'}}>আপনার ফোন নম্বর</div>
+            <div style={{fontSize:'.84rem',color:'var(--muted)',marginBottom:'20px'}}>OTP কোড পাঠানো হবে।</div>
+            {[['মোবাইল নম্বর','০১৭XXXXXXXX'],['আপনার নাম','যেমন: ফাতেমা বেগম']].map(([l,p])=>(
+              <div key={l} style={{marginBottom:'13px'}}><label className="f-label">{l}</label><input className="f-input" placeholder={p}/></div>
+            ))}
+            <div style={{marginBottom:'16px'}}><label className="f-label">জেলা</label><select className="f-input">{['জেলা বেছে নিন','ঢাকা','চট্টগ্রাম','সিলেট','রাজশাহী'].map(d=><option key={d}>{d}</option>)}</select></div>
+            <div className="reg-btns"><button className="reg-next" onClick={()=>setStep(2)}>OTP পাঠান →</button></div>
+          </div>}
+          {step===2 && <div style={{animation:'fadeUp .4s ease'}}>
+            <div style={{fontSize:'.68rem',fontWeight:700,letterSpacing:'1.5px',textTransform:'uppercase',color:'var(--rose)',marginBottom:'5px'}}>ধাপ ২ / ৪</div>
+            <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.55rem',fontWeight:900,marginBottom:'5px'}}>OTP যাচাই করুন</div>
+            <div style={{fontSize:'.84rem',color:'var(--muted)',marginBottom:'20px'}}>৬ সংখ্যার কোড পাঠানো হয়েছে।</div>
+            <div className="otp-row" style={{marginBottom:'11px'}}>
+              {[0,1,2,3,4,5].map(i=><input key={i} className="otp-box" maxLength={1} type="text"/>)}
+            </div>
+            <div style={{fontSize:'.7rem',color:'var(--muted)',marginBottom:'18px'}}>কোড পাননি? <span style={{color:'var(--rose)',fontWeight:600,cursor:'pointer'}}>আবার পাঠান</span></div>
+            <div className="reg-btns"><button className="reg-back" onClick={()=>setStep(1)}>← ফিরুন</button><button className="reg-next" onClick={()=>setStep(3)}>যাচাই করুন ✓</button></div>
+          </div>}
+          {step===3 && <div style={{animation:'fadeUp .4s ease'}}>
+            <div style={{fontSize:'.68rem',fontWeight:700,letterSpacing:'1.5px',textTransform:'uppercase',color:'var(--rose)',marginBottom:'5px'}}>ধাপ ৩ / ৪</div>
+            <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.55rem',fontWeight:900,marginBottom:'18px'}}>দোকান সাজান</div>
+            {[['দোকানের নাম','ফাতেমার হস্তশিল্প ঘর'],['দোকানের পরিচয়','আপনার দোকান সম্পর্কে...']].map(([l,p])=>(
+              <div key={l} style={{marginBottom:'12px'}}><label className="f-label">{l}</label><input className="f-input" placeholder={p}/></div>
+            ))}
+            <div style={{marginBottom:'12px'}}>
+              <label className="f-label">বিভাগ (একাধিক বেছে নিন)</label>
+              <div className="cat-grid" style={{marginTop:'7px'}}>
+                {REG_CATS.map(c=><div key={c} className={`cat-chk ${cats.includes(c)?'on':''}`} onClick={()=>setCats(p=>p.includes(c)?p.filter(x=>x!==c):[...p,c])}><span style={{fontSize:'.7rem',borderRadius:'3px',border:'1.5px solid',borderColor:cats.includes(c)?'var(--rose)':'var(--border)',width:'13px',height:'13px',display:'inline-flex',alignItems:'center',justifyContent:'center',background:cats.includes(c)?'var(--rose)':'transparent',color:'#fff',flexShrink:0}}>{cats.includes(c)?'✓':''}</span>{c}</div>)}
+              </div>
+            </div>
+            <div style={{marginBottom:'14px'}}>
+              <label className="f-label">পেমেন্ট নম্বর</label>
+              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'9px'}}>
+                <select className="f-input"><option>বিকাশ</option><option>নগদ</option></select>
+                <input className="f-input" placeholder="০১৭XXXXXXXX"/>
+              </div>
+            </div>
+            <div className="reg-btns"><button className="reg-back" onClick={()=>setStep(2)}>← ফিরুন</button><button className="reg-next" onClick={()=>setStep(4)}>দোকান তৈরি করুন 🌺</button></div>
+          </div>}
+          {step===4 && <div style={{textAlign:'center',padding:'20px 0',animation:'popIn .4s ease'}}>
+            <div style={{fontSize:'4.5rem',marginBottom:'14px'}}>🎉</div>
+            <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.7rem',fontWeight:900,color:'var(--green)',marginBottom:'8px'}}>দোকান তৈরি!</div>
+            <div style={{fontSize:'.88rem',color:'var(--muted)',lineHeight:1.8,marginBottom:'20px'}}>অভিনন্দন! পণ্য যোগ করে বিক্রি শুরু করুন।</div>
+            <div style={{background:'var(--soft)',borderRadius:'14px',padding:'16px',marginBottom:'18px',textAlign:'left'}}>
+              {[['কমিশন রেট','০% — চিরকাল 🎉'],['অবস্থা','✓ সক্রিয়'],['দোকান আইডি','#AD-'+Math.floor(Math.random()*9000+1000)]].map(([k,v])=>(
+                <div key={k} style={{display:'flex',justifyContent:'space-between',fontSize:'.86rem',padding:'6px 0',borderBottom:'1px solid rgba(26,8,0,.07)'}}>
+                  <span style={{color:'var(--muted)'}}>{k}</span><strong style={{color:'var(--green)'}}>{v}</strong>
+                </div>
+              ))}
+            </div>
+            <button className="btn btn-rose" style={{width:'100%',justifyContent:'center'}} onClick={()=>{setPage('dashboard');window.scrollTo(0,0);}}>ড্যাশবোর্ডে যান →</button>
+          </div>}
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══ DASHBOARD ══ */
+function Dashboard({toast}){
+  const [nav,setNav]=useState('ড্যাশবোর্ড');
+  const BARS=[{l:'জান',v:92,h:100},{l:'ফেব',v:87,h:94},{l:'মার',v:101,h:116},{l:'এপ্রি',v:124,h:142,cur:true}];
+  const ORDERS=[
+    {id:'৪৫৬৮',prod:'নকশিকাঁথা ওড়না',emoji:'🧣',bg:'#fde8e8',buyer:'সুমাইয়া আক্তার',loc:'ঢাকা',price:'৳৮৫০',s:'del'},
+    {id:'৪৫৬৭',prod:'মশলার প্যাকেট',emoji:'🌶️',bg:'#fde8f3',buyer:'নাসরিন সুলতানা',loc:'চট্টগ্রাম',price:'৳৫৬০',s:'pro'},
+    {id:'৪৫৬৬',prod:'নিম তেল ক্রিম',emoji:'🧴',bg:'#edf8ed',buyer:'রেহানা পারভীন',loc:'সিলেট',price:'৳৩৫০',s:'del'},
+    {id:'৪৫৬৫',prod:'জামদানি স্কার্ফ',emoji:'🪡',bg:'#f3e8fd',buyer:'মাহমুদা বেগম',loc:'রাজশাহী',price:'৳৬৫০',s:'pen'},
+  ];
+  const SB=[
+    {sec:'প্রধান',items:[{ic:'🏠',l:'ড্যাশবোর্ড'},{ic:'📦',l:'পণ্য',b:'১২'},{ic:'🛒',l:'অর্ডার',b:'৫'},{ic:'💬',l:'বার্তা',b:'৩'}]},
+    {sec:'পরিচালনা',items:[{ic:'💰',l:'আয়'},{ic:'📊',l:'পরিসংখ্যান'},{ic:'⭐',l:'রিভিউ'},{ic:'🏪',l:'সেটিংস'}]},
+    {sec:'সাহায্য',items:[{ic:'📚',l:'প্রশিক্ষণ'},{ic:'🤝',l:'সাপোর্ট'}]},
+  ];
+  return <div className="page">
+    <div className="dash-layout">
+      <aside className="dash-sidebar">
+        {SB.map(g=><div key={g.sec}><div className="ds-sec">{g.sec}</div>{g.items.map(item=><div key={item.l} className={`ds-item ${nav===item.l?'active':''}`} onClick={()=>setNav(item.l)}><span style={{fontSize:'.95rem',width:'18px'}}>{item.ic}</span>{item.l}{item.b&&<span className="ds-badge">{item.b}</span>}</div>)}</div>)}
+        <div className="ds-profile"><div className="ds-pav">{USER.avatar}</div><div><div className="ds-pname">{USER.name}</div><div className="ds-ploc">{USER.district}</div></div></div>
+      </aside>
+      <div className="dash-main">
+        <div className="dash-topbar">
+          <div>
+            <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.1rem',fontWeight:900}}>স্বাগতম, {USER.name}! 🌺</div>
+            <div style={{fontSize:'.75rem',color:'var(--muted)',marginTop:'1px'}}>আজকের তারিখ: মঙ্গলবার, ২১ এপ্রিল ২০২৬</div>
+          </div>
+          <button className="btn btn-rose" style={{padding:'9px 18px',fontSize:'.84rem'}} onClick={()=>toast.show('নতুন পণ্য ফর্ম খুলছে…','📦')}>+ নতুন পণ্য</button>
+        </div>
+        <div className="dash-content">
+          <div className="comm-banner">
+            <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
+              <span style={{fontSize:'1.8rem'}}>🎉</span>
+              <div><div style={{fontFamily:'Noto Serif Bengali,serif',fontWeight:900}}>এই মাসে কমিশন: ৳০.০০</div><div style={{fontSize:'.78rem',opacity:.8}}>আমার দোকান কখনো আপনার আয় থেকে কিছু নেয় না।</div></div>
+            </div>
+            <div className="cb-badge">✓ শূন্য কমিশন সক্রিয়</div>
+          </div>
+          <div className="kpi-grid">
+            {[{ic:'💰',l:'এই মাসের আয়',v:'৳১২,৪৫০',ch:'↑ +২৩%',hl:true},{ic:'🛒',l:'মোট অর্ডার',v:'৮৪',ch:'↑ +১২',hl:false},{ic:'📦',l:'সক্রিয় পণ্য',v:'১২',ch:'↑ ২টি নতুন',hl:false},{ic:'⭐',l:'গড় রেটিং',v:'৪.৯',ch:'↑ ৯৬ রিভিউ',hl:false}].map(k=>(
+              <div key={k.l} className={`kpi ${k.hl?'hl':''}`}>
+                <div className="kpi-ic">{k.ic}</div>
+                <div className="kpi-label">{k.l}</div>
+                <div className="kpi-val">{k.v}</div>
+                <div className="kpi-ch">{k.ch}</div>
+              </div>
+            ))}
+          </div>
+          <div className="dash-row dr-2">
+            <div className="dash-card">
+              <div className="dc-title">মাসিক বিক্রির চিত্র</div>
+              <div className="bar-chart">
+                {BARS.map(b=>(
+                  <div key={b.l} className="b-col">
+                    <div className="b-val">{b.v}ক</div>
+                    <div className="b-fill" style={{height:`${b.h}px`,background:b.cur?'linear-gradient(180deg,var(--rose),var(--deep))':'linear-gradient(180deg,rgba(192,57,43,.55),rgba(192,57,43,.2))',boxShadow:b.cur?'0 3px 12px rgba(192,57,43,.38)':'none'}}/>
+                    <div className="b-lbl" style={{color:b.cur?'var(--rose)':'var(--muted)',fontWeight:b.cur?700:400}}>{b.l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="dash-card">
+              <div className="dc-title">সেরা পণ্য</div>
+              {[['🧣','#fde8e8','নকশিকাঁথা ওড়না','৳৮৫০','৩২'],['🌶️','#fde8f3','মশলার প্যাকেট','৳২৮০','২৮'],['🧴','#edf8ed','নিম ক্রিম','৳৩৫০','১৮'],['🪡','#f3e8fd','জামদানি স্কার্ফ','৳৬৫০','৬']].map(([em,bg,nm,pr,sl])=>(
+                <div key={nm} className="tprod">
+                  <div className="tp-em" style={{background:bg}}>{em}</div>
+                  <div style={{flex:1}}><div style={{fontWeight:600,fontSize:'.84rem'}}>{nm}</div></div>
+                  <div style={{textAlign:'right'}}><div className="tp-price">{pr}</div><div className="tp-sold">{sl} বিক্রি</div></div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="dash-card" style={{marginBottom:'18px',overflowX:'auto'}}>
+            <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'14px'}}>
+              <div className="dc-title" style={{margin:0}}>সাম্প্রতিক অর্ডার</div>
+              <span style={{fontSize:'.76rem',color:'var(--rose)',fontWeight:600,cursor:'pointer'}}>সব অর্ডার →</span>
+            </div>
+            <table className="ord-table">
+              <thead><tr>{['অর্ডার নং','পণ্য','ক্রেতা','জেলা','পরিমাণ','অবস্থা'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+              <tbody>
+                {ORDERS.map(o=>(
+                  <tr key={o.id}>
+                    <td style={{fontWeight:700,color:'var(--rose)'}}>#{o.id}</td>
+                    <td><div style={{display:'flex',alignItems:'center',gap:'7px'}}><div style={{width:'30px',height:'30px',borderRadius:'7px',background:o.bg,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1rem'}}>{o.emoji}</div>{o.prod}</div></td>
+                    <td>{o.buyer}</td><td>{o.loc}</td>
+                    <td style={{fontWeight:700}}>{o.price}</td>
+                    <td><span className={`s-chip ${o.s==='del'?'s-del':o.s==='pro'?'s-pro':'s-pen'}`}>{o.s==='del'?'ডেলিভারি':o.s==='pro'?'প্রক্রিয়া':'অপেক্ষা'}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(150px,1fr))',gap:'10px'}}>
+            {[['📦','নতুন পণ্য',true],['🚚','পেন্ডিং অর্ডার',false],['💬','বার্তা দিন',false],['💰','পেমেন্ট নিন',false]].map(([ic,l,p])=>(
+              <button key={l} style={{background:p?'var(--rose)':'var(--soft)',color:p?'#fff':'var(--dark)',border:'none',padding:'12px',borderRadius:'12px',fontFamily:'Hind Siliguri,sans-serif',fontSize:'.84rem',fontWeight:600,cursor:'pointer',display:'flex',alignItems:'center',gap:'7px',transition:'opacity .2s'}} onClick={()=>toast.show(`${l} খুলছে…`,ic)}>{ic}{l}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══ TRACKING ══ */
+function Tracking(){
+  const [active,setActive]=useState(ORDERS_DATA[0]);
+  const stages=['অর্ডার নিশ্চিত','প্রস্তুত হচ্ছে','রওনা হয়েছে','ডেলিভারি হয়েছে'];
+  const stEmoji=['✅','📦','🚚','🎉'];
+  const fillW=['0%','33%','66%','100%'];
+  const sLabel={pending:'অপেক্ষমাণ',processing:'প্রস্তুত হচ্ছে',shipped:'রওনা হয়েছে',delivered:'ডেলিভারি হয়েছে'};
+  const sClass={pending:'s-pen',processing:'s-pro',shipped:'b-blue',delivered:'b-green'};
+  const timeline={
+    'AD-4568':[{c:'green',e:'পণ্য রওনা হয়েছে',d:'পাঠাও কুরিয়ার সার্ভিস',t:'আজ সকাল ৯:২২'},{c:'green',e:'ঢাকা হাব-এ পৌঁছেছে',d:'মিরপুর সর্টিং সেন্টার',t:'গতকাল ৫:৪৪'},{c:'green',e:'বিক্রেতা অর্ডার প্রস্তুত করেছেন',d:'ফাতেমা বেগম, রাজশাহী',t:'গতকাল ১১:১৫'},{c:'gold',e:'অর্ডার নিশ্চিত হয়েছে',d:'পেমেন্ট সফল — বিকাশ',t:'২ দিন আগে'}],
+    'AD-4565':[{c:'green',e:'ডেলিভারি সম্পন্ন',d:'রিসিভার: রেহানা পারভীন',t:'গতকাল ২:৩০'},{c:'green',e:'স্থানীয় হাব',d:'সিলেট সদর',t:'২ দিন আগে'},{c:'green',e:'পণ্য প্যাক',d:'আমিনা খাতুন, খুলনা',t:'৩ দিন আগে'}],
+    'AD-4561':[{c:'gold',e:'বিক্রেতা প্রস্তুত করছেন',d:'নাসরিন সুলতানা — ২৪ঘণ্টা',t:'আজ সকাল ১০:০০'},{c:'green',e:'অর্ডার নিশ্চিত',d:'পেমেন্ট সফল — নগদ',t:'আজ রাত ১২:৩৫'}],
+  };
+  return <div className="page">
+    <div className="track-hero">
+      <div style={{fontSize:'.65rem',fontWeight:700,letterSpacing:'2px',textTransform:'uppercase',color:'var(--amber)',marginBottom:'7px'}}>অর্ডার ট্র্যাকিং</div>
+      <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.8rem',fontWeight:900,marginBottom:'4px'}}>আপনার পণ্য কোথায় আছে?</div>
+      <div style={{fontSize:'.86rem',color:'rgba(255,255,255,.5)'}}>রিয়েল-টাইম আপডেট — প্রতিটি ধাপে জানুন</div>
+      <div className="track-search">
+        <input className="ti" placeholder="অর্ডার নম্বর (যেমন: AD-4568)"/>
+        <button className="track-btn">খুঁজুন 🔍</button>
+      </div>
+    </div>
+    <div style={{display:'flex',gap:'0',background:'var(--white)',borderBottom:'1px solid var(--border)',padding:'0 22px',overflowX:'auto'}}>
+      {ORDERS_DATA.map(o=><button key={o.id} onClick={()=>setActive(o)} style={{padding:'12px 18px',border:'none',borderBottom:`3px solid ${active.id===o.id?'var(--rose)':'transparent'}`,background:'transparent',fontFamily:'Hind Siliguri,sans-serif',fontSize:'.84rem',fontWeight:600,cursor:'pointer',color:active.id===o.id?'var(--rose)':'var(--muted)',whiteSpace:'nowrap',marginBottom:'-2px'}}>{o.emoji} {o.id}</button>)}
+    </div>
+    <div className="order-card">
+      <div className="oc-hdr">
+        <div>
+          <div className="oc-id">অর্ডার <span>#{active.id}</span></div>
+          <div style={{fontSize:'.78rem',color:'var(--muted)',marginTop:'2px'}}>{active.emoji} {active.prod} · {active.buyer}</div>
+        </div>
+        <span className={`s-chip-big ${sClass[active.status]||'b-blue'}`} style={{padding:'6px 14px',borderRadius:'30px',fontSize:'.75rem',fontWeight:700,background:active.status==='delivered'?'var(--lgreen)':active.status==='shipped'?'rgba(36,113,163,.12)':'rgba(212,160,23,.15)',color:active.status==='delivered'?'var(--green)':active.status==='shipped'?'var(--blue)':'#8a6400'}}>{sLabel[active.status]}</span>
+      </div>
+      <div className="progress-track">
+        <div className="pt-steps">
+          <div className="pt-line"/>
+          <div className="pt-line-fill" style={{width:fillW[active.stage-1]}}/>
+          {stages.map((s,i)=>{
+            const st=i<active.stage?'done':i===active.stage-1?'cur':'wait';
+            return <div key={s} className="pt-step">
+              <div className={`pt-circle ${st}`}>{st==='done'?'✓':stEmoji[i]}</div>
+              <div className="pt-lbl" style={{color:st==='wait'?'var(--muted)':'var(--dark)'}}>{s}</div>
+            </div>;
+          })}
+        </div>
+        <div className="deliver-est">
+          <span style={{fontSize:'2.2rem'}}>🚚</span>
+          <div>
+            <div style={{fontFamily:'Noto Serif Bengali,serif',fontWeight:900,fontSize:'1.05rem'}}>{active.status==='delivered'?'ডেলিভারি সম্পন্ন':'প্রত্যাশিত ডেলিভারি'}</div>
+            <div style={{fontSize:'.78rem',opacity:.75,marginTop:'2px'}}>পাঠাও কুরিয়ার · {active.loc}</div>
+          </div>
+          <div style={{marginLeft:'auto',textAlign:'right'}}>
+            <div className="de-date">{active.status==='delivered'?'সম্পন্ন ✓':'১–২ দিন'}</div>
+            <div style={{fontSize:'.7rem',opacity:.65,marginTop:'2px'}}>{active.price}</div>
+          </div>
+        </div>
+      </div>
+      <div className="tl-wrap">
+        <div style={{fontSize:'.7rem',fontWeight:700,textTransform:'uppercase',letterSpacing:'.6px',color:'var(--muted)',marginBottom:'10px'}}>বিস্তারিত ইতিহাস</div>
+        {(timeline[active.id]||[]).map((ev,i)=>(
+          <div key={i} className="tl-item">
+            <div className="tl-dot" style={{background:ev.c==='green'?'var(--green)':'var(--gold)'}}/>
+            <div style={{flex:1}}><div style={{fontWeight:600,fontSize:'.86rem'}}>{ev.e}</div><div style={{fontSize:'.73rem',color:'var(--muted)'}}>{ev.d}</div></div>
+            <div style={{fontSize:'.68rem',color:'var(--muted)',whiteSpace:'nowrap'}}>{ev.t}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══ NOTIFICATIONS ══ */
+function Notifications(){
+  const [filter,setFilter]=useState('সব');
+  const [notifs,setNotifs]=useState(NOTIFS);
+  const [toastList,setToastList]=useState([]);
+  const filters=['সব','অর্ডার','মূল্য হ্রাস','বিক্রেতা','প্রমো'];
+  const fMap={'সব':null,'অর্ডার':'order','মূল্য হ্রাস':'price','বিক্রেতা':'seller','প্রমো':'promo'};
+  const filtered=filter==='সব'?notifs:notifs.filter(n=>n.type===fMap[filter]);
+  const addToast=()=>{
+    const id=Date.now();
+    setToastList(p=>[...p,{id,title:'নতুন অর্ডার! 🎉',desc:'সুমাইয়া আক্তার নকশিকাঁথা ওড়না অর্ডার করেছেন'}]);
+    setTimeout(()=>setToastList(p=>p.filter(t=>t.id!==id)),4000);
+  };
+  return <div className="page">
+    <div className="wrap" style={{paddingTop:'24px'}}>
+      <div style={{background:'linear-gradient(135deg,var(--rose),var(--deep))',borderRadius:'16px',padding:'16px 20px',marginBottom:'20px',display:'flex',alignItems:'center',justifyContent:'space-between',color:'#fff'}}>
+        <div><div style={{fontFamily:'Noto Serif Bengali,serif',fontWeight:900}}>লাইভ নোটিফিকেশন দেমো</div><div style={{fontSize:'.78rem',opacity:.75,marginTop:'2px'}}>ক্লিক করুন একটি টোস্ট নোটিফিকেশন দেখতে</div></div>
+        <button onClick={addToast} style={{background:'rgba(255,255,255,.2)',border:'1px solid rgba(255,255,255,.3)',color:'#fff',padding:'8px 18px',borderRadius:'30px',fontFamily:'Hind Siliguri,sans-serif',fontWeight:700,cursor:'pointer',fontSize:'.84rem'}}>🔔 টেস্ট করুন</button>
+      </div>
+      <div className="notif-center">
+        <div className="nc-hdr">
+          <div><div style={{fontFamily:'Noto Serif Bengali,serif',fontWeight:900,fontSize:'1rem'}}>বিজ্ঞপ্তিসমূহ</div>{notifs.filter(n=>n.unread).length>0&&<div style={{fontSize:'.7rem',color:'var(--rose)',fontWeight:600,marginTop:'2px'}}>{notifs.filter(n=>n.unread).length}টি অপঠিত</div>}</div>
+          <button style={{background:'none',border:'none',color:'var(--rose)',fontWeight:600,cursor:'pointer',fontFamily:'Hind Siliguri,sans-serif',fontSize:'.78rem'}} onClick={()=>setNotifs(p=>p.map(n=>({...n,unread:false})))}>সব পড়া হিসেবে চিহ্নিত করুন</button>
+        </div>
+        <div className="nc-filters">
+          {filters.map(f=><div key={f} className={`ncf ${filter===f?'active':''}`} onClick={()=>setFilter(f)}>{f}</div>)}
+        </div>
+        <div className="nc-list">
+          {filtered.map(n=>(
+            <div key={n.id} className={`nc-item ${n.unread?'unread':''}`} onClick={()=>setNotifs(p=>p.map(x=>x.id===n.id?{...x,unread:false}:x))}>
+              <div className="nc-icon" style={{background:n.bg}}>{n.icon}</div>
+              <div style={{flex:1}}><div className="nc-ntitle">{n.title}</div><div className="nc-ndesc">{n.desc}</div></div>
+              <div className="nc-time">{n.time}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div style={{position:'fixed',top:'80px',right:'16px',zIndex:2000,display:'flex',flexDirection:'column',gap:'9px',pointerEvents:'none'}}>
+      {toastList.map(t=>(
+        <div key={t.id} style={{background:'#fff',borderRadius:'14px',padding:'12px 15px',display:'flex',gap:'10px',boxShadow:'0 6px 28px rgba(26,8,0,.16)',borderLeft:'4px solid var(--rose)',animation:'slideRight .35s ease',maxWidth:'320px',pointerEvents:'all'}}>
+          <span style={{fontSize:'1.3rem'}}>🛒</span>
+          <div><div style={{fontSize:'.84rem',fontWeight:700}}>{t.title}</div><div style={{fontSize:'.74rem',color:'var(--muted)'}}>{t.desc}</div></div>
+        </div>
+      ))}
+    </div>
+  </div>;
+}
+
+/* ══ CHAT ══ */
+function Chat(){
+  const [active,setActive]=useState(CONVOS[0]);
+  const [convos,setConvos]=useState(CONVOS);
+  const [input,setInput]=useState('');
+  const [typing,setTyping]=useState(false);
+  const endRef=useRef(null);
+  useEffect(()=>endRef.current?.scrollIntoView({behavior:'smooth'}),[active.msgs]);
+  const send=()=>{
+    if(!input.trim()) return;
+    const msg={id:Date.now(),from:'buyer',text:input,time:new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'})};
+    const updated=convos.map(c=>c.id===active.id?{...c,msgs:[...c.msgs,msg],lastMsg:input}:c);
+    setConvos(updated);setActive(updated.find(c=>c.id===active.id));setInput('');setTyping(true);
+    setTimeout(()=>{
+      setTyping(false);
+      const r={id:Date.now()+1,from:'seller',text:'ধন্যবাদ! 🌺 শীঘ্রই উত্তর দিচ্ছি।',time:new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'})};
+      const u2=updated.map(c=>c.id===active.id?{...c,msgs:[...c.msgs,r],lastMsg:r.text}:c);
+      setConvos(u2);setActive(u2.find(c=>c.id===active.id));
+    },1800);
+  };
+  return <div className="page">
+    <div className="chat-layout">
+      <div className="chat-sidebar">
+        <div className="cs-hdr">
+          <div style={{fontFamily:'Noto Serif Bengali,serif',fontWeight:700,fontSize:'.96rem',marginBottom:'10px'}}>বার্তা</div>
+          <input className="cs-search" placeholder="খুঁজুন..."/>
+        </div>
+        <div style={{overflowY:'auto',flex:1}}>
+          {convos.map(c=>(
+            <div key={c.id} className={`cs-item ${active.id===c.id?'active':''}`} onClick={()=>setActive(c)}>
+              <div className="cs-av" style={{background:c.bg}}>{c.emoji}{c.online&&<div className="cs-online"/>}</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div className="cs-name">{c.name}</div>
+                <div className="cs-preview">{c.lastMsg}</div>
+              </div>
+              <div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:'4px',flexShrink:0}}>
+                <div className="cs-time">{c.time}</div>
+                {c.unread>0&&<div className="cs-unread">{c.unread}</div>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="chat-window">
+        <div className="cw-hdr">
+          <div className="cw-av" style={{background:active.bg}}>{active.emoji}</div>
+          <div><div className="cw-name">{active.name}</div><div className="cw-status">{active.online?'● অনলাইন':'শেষবার সক্রিয়: গতকাল'}</div></div>
+          <div style={{marginLeft:'auto',display:'flex',gap:'7px'}}>
+            <button className="btn btn-soft" style={{fontSize:'.76rem',padding:'7px 14px'}}>📦 অর্ডার</button>
+            <button className="btn btn-soft" style={{fontSize:'.76rem',padding:'7px 14px'}}>⭐ রিভিউ</button>
+          </div>
+        </div>
+        <div className="cw-msgs">
+          {active.msgs.map((m,i)=>(
+            <div key={m.id||i} className={`msg-row ${m.from==='buyer'?'sent':''}`}>
+              {m.from==='seller'&&<div className="m-av" style={{background:active.bg}}>{active.emoji}</div>}
+              <div>
+                <div className={`bubble ${m.from==='buyer'?'sent':'recv'}`}>{m.text}<span className="m-time">{m.time}</span></div>
+              </div>
+            </div>
+          ))}
+          {typing&&<div className="msg-row"><div className="m-av" style={{background:active.bg}}>{active.emoji}</div><div className="typing-ind"><div className="t-dot"/><div className="t-dot"/><div className="t-dot"/></div></div>}
+          <div ref={endRef}/>
+        </div>
+        <div className="qr-row">
+          {['কবে পাঠাবেন?','পণ্য কি আসল?','ধন্যবাদ! 🌺','৫ তারা দেব'].map(r=><button key={r} className="qr" onClick={()=>setInput(r)}>{r}</button>)}
+        </div>
+        <div className="cw-input">
+          <button style={{background:'var(--soft)',border:'none',width:'40px',height:'40px',borderRadius:'11px',cursor:'pointer',fontSize:'1rem'}}>📎</button>
+          <textarea className="cw-ta" rows={1} placeholder="বার্তা লিখুন..." value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}}}/>
+          <button className="cw-send" onClick={send}>➤</button>
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══ SEARCH ══ */
+function Search({setPage,setViewProd,onAdd,favs,onFav}){
+  const [q,setQ]=useState('');
+  const [searched,setSearched]=useState(false);
+  const [results,setResults]=useState([]);
+  const [activeFilters,setActiveFilters]=useState([]);
+  const [sort,setSort]=useState('জনপ্রিয়');
+  const doSearch=()=>{
+    setSearched(true);
+    const r=q?PRODS.filter(p=>p.name.includes(q)||p.cat.includes(q)||p.loc.includes(q)||p.seller.includes(q)):PRODS;
+    setResults([...r].sort((a,b)=>sort==='কম দাম'?a.price-b.price:sort==='বেশি দাম'?b.price-a.price:b.sold-a.sold));
+  };
+  const toggleFilter=f=>setActiveFilters(p=>p.includes(f)?p.filter(x=>x!==f):[...p,f]);
+  return <div className="page">
+    <div className="search-hero">
+      <div style={{color:'rgba(255,255,255,.7)',fontSize:'.76rem',fontWeight:600,marginBottom:'9px'}}>🔍 স্মার্ট বাংলা সার্চ</div>
+      <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.45rem',fontWeight:900,marginBottom:'14px'}}>যা খুঁজছেন তা খুঁজে নিন</div>
+      <div className="search-bar">
+        <div className="sb-icon">🔍</div>
+        <input className="sb-input" placeholder="পণ্য, বিক্রেতা, জেলা..." value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')doSearch();}}/>
+        <button className="sb-go" onClick={doSearch}>সার্চ</button>
+      </div>
+      <div className="s-chips">
+        {['🧣 হস্তশিল্প','🍯 অর্গানিক','👗 পোশাক','🌸 উপহার','📍 আমার জেলা'].map(c=>(
+          <div key={c} className="s-chip-btn" onClick={()=>{setQ(c.substring(2));doSearch();}}>{c}</div>
+        ))}
+      </div>
+    </div>
+    <div className="filter-bar">
+      <span style={{fontSize:'.76rem',fontWeight:700,color:'var(--muted)',marginRight:'4px',flexShrink:0}}>ফিল্টার:</span>
+      {['হস্তশিল্প','৳০–৫০০','৫ তারা','ঢাকা','ফ্রি ডেলিভারি','যাচাইকৃত'].map(f=>(
+        <div key={f} className={`fp ${activeFilters.includes(f)?'active':''}`} onClick={()=>toggleFilter(f)}>{f}</div>
+      ))}
+      {activeFilters.length>0&&<div className="fp" style={{background:'rgba(192,57,43,.1)',borderColor:'var(--rose)',color:'var(--rose)'}} onClick={()=>setActiveFilters([])}>মুছুন ✕</div>}
+    </div>
+    {searched ? (
+      <>
+        <div className="results-hdr">
+          <span style={{fontSize:'.86rem',color:'var(--muted)'}}><strong style={{color:'var(--dark)'}}>{results.length}টি</strong> ফলাফল{q&&<> — "{q}"</>}</span>
+          <div style={{display:'flex',gap:'7px',alignItems:'center'}}>
+            <span style={{fontSize:'.78rem',color:'var(--muted)'}}>সাজান:</span>
+            <select className="sort-sel" value={sort} onChange={e=>setSortBy(e.target.value)}><option>জনপ্রিয়</option><option>কম দাম</option><option>বেশি দাম</option></select>
+          </div>
+        </div>
+        {results.length>0 ? (
+          <div className="results-grid">
+            {results.map(p=><ProdCard key={p.id} prod={p} onView={prod=>{setViewProd(prod);setPage('detail');window.scrollTo(0,0);}} onAdd={onAdd} fav={favs.includes(p.id)} onFav={onFav}/>)}
+          </div>
+        ) : (
+          <div style={{textAlign:'center',padding:'60px',color:'var(--muted)'}}>
+            <div style={{fontSize:'3rem',marginBottom:'14px'}}>🔍</div>
+            <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.2rem',fontWeight:900,color:'var(--dark)',marginBottom:'8px'}}>কোনো ফলাফল নেই</div>
+            <div style={{fontSize:'.86rem',marginBottom:'18px'}}>অন্য কীওয়ার্ড দিয়ে চেষ্টা করুন</div>
+            <div style={{display:'flex',gap:'8px',justifyContent:'center',flexWrap:'wrap'}}>
+              {['হস্তশিল্প','মধু','শাড়ি'].map(s=><div key={s} className="fp" onClick={()=>{setQ(s);doSearch();}}>{s}</div>)}
+            </div>
+          </div>
+        )}
+      </>
+    ) : (
+      <div style={{padding:'48px',textAlign:'center'}}>
+        <div style={{fontSize:'3.2rem',marginBottom:'14px'}}>🔍</div>
+        <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.15rem',fontWeight:900,marginBottom:'7px'}}>কী খুঁজছেন?</div>
+        <div style={{fontSize:'.86rem',color:'var(--muted)',marginBottom:'24px'}}>উপরে লিখুন বা ক্যাটাগরি বেছে নিন</div>
+        <div style={{display:'flex',gap:'10px',justifyContent:'center',flexWrap:'wrap',maxWidth:'500px',margin:'0 auto'}}>
+          {PRODS.slice(0,6).map(p=><div key={p.id} style={{background:'var(--white)',borderRadius:'12px',padding:'10px 16px',border:'1px solid var(--border)',cursor:'pointer',fontSize:'.84rem',fontWeight:600,display:'flex',alignItems:'center',gap:'6px',transition:'transform .2s'}} onClick={()=>{setQ(p.cat);doSearch();}}>{p.emoji}{p.cat}</div>)}
+        </div>
+      </div>
+    )}
+  </div>;
+}
+
+/* ══ AI RECOMMENDATIONS ══ */
+function AIReco({setPage,setViewProd,onAdd}){
+  const userHistory=['হস্তশিল্প','সৌন্দর্য'];
+  const recos=PRODS.filter(p=>userHistory.includes(p.cat)).slice(0,8);
+  const reasons={হস্তশিল্প:'আপনার আগ্রহ অনুযায়ী',সৌন্দর্য:'আপনার ব্রাউজিং অনুযায়ী',অর্গানিক:'ট্রেন্ডিং',রান্না:'নতুন পণ্য',পোশাক:'পছন্দের বিক্রেতার পণ্য'};
+  return <div className="page">
+    <div className="reco-section">
+      <div style={{background:'linear-gradient(135deg,#0f0518,#2d0a4e)',borderRadius:'18px',padding:'24px',marginBottom:'24px',color:'#fff',position:'relative',overflow:'hidden'}}>
+        <div style={{position:'absolute',right:'16px',top:'50%',transform:'translateY(-50%)',fontSize:'5rem',opacity:.1}}>✨</div>
+        <div style={{fontSize:'.65rem',fontWeight:700,letterSpacing:'2px',textTransform:'uppercase',color:'#c084fc',marginBottom:'7px'}}>AI চালিত</div>
+        <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.4rem',fontWeight:900,marginBottom:'5px'}}>শুধু আপনার জন্য বাছাই করা</div>
+        <div style={{fontSize:'.84rem',color:'rgba(255,255,255,.5)',lineHeight:1.7}}>আপনার ব্রাউজিং ও কেনার ইতিহাস বিশ্লেষণ করে AI আপনার পছন্দের পণ্য সাজেস্ট করছে।</div>
+      </div>
+      {[['আপনার আগ্রহ অনুযায়ী',PRODS.filter(p=>userHistory.includes(p.cat)).slice(0,4)],['ট্রেন্ডিং এখন',PRODS.sort((a,b)=>b.sold-a.sold).slice(0,4)],['নতুন পণ্য',PRODS.slice(4,8)]].map(([title,items])=>(
+        <div key={title} style={{marginBottom:'32px'}}>
+          <div style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'14px'}}>
+            <span style={{background:'rgba(125,60,152,.1)',color:'var(--purple)',fontSize:'.68rem',fontWeight:700,padding:'3px 9px',borderRadius:'8px'}}>✨ AI</span>
+            <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.05rem',fontWeight:700}}>{title}</div>
+          </div>
+          <div className="reco-grid">
+            {items.map(p=>(
+              <div key={p.id} className="reco-card" onClick={()=>{setViewProd(p);setPage('detail');window.scrollTo(0,0);}}>
+                <div className="reco-img" style={{background:p.bg}}><span style={{fontSize:'4rem'}}>{p.emoji}</span></div>
+                <div className="reco-body">
+                  <div className="reco-name">{p.name}</div>
+                  <div className="reco-meta">👩 {p.seller} · {p.loc}</div>
+                  <div className="reco-foot">
+                    <div className="reco-price">৳{p.price}</div>
+                    <div className="reco-why">{reasons[p.cat]||'AI পরামর্শ'}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>;
+}
+
+/* ══ GIFTING ══ */
+function Gifting({setPage,setViewProd,onAdd,toast}){
+  const [occasion,setOccasion]=useState(null);
+  const [toName,setToName]=useState('');
+  const [msg,setMsg]=useState('');
+  const [from,setFrom]=useState(USER.name);
+  const giftProds=occasion?PRODS.slice(0,6):[];
+  return <div className="page">
+    <div className="gift-hero">
+      <div style={{fontSize:'.65rem',fontWeight:700,letterSpacing:'2px',textTransform:'uppercase',color:'rgba(255,255,255,.6)',marginBottom:'7px'}}>🎁 উপহার কেনাকাটা</div>
+      <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.8rem',fontWeight:900,marginBottom:'6px'}}>প্রিয়জনকে হাতের তৈরি উপহার দিন</div>
+      <div style={{fontSize:'.86rem',color:'rgba(255,255,255,.55)',lineHeight:1.7,maxWidth:'500px'}}>ঈদ, বিয়ে, জন্মদিন — প্রতিটি অনুষ্ঠানের জন্য বিশেষ উপহার। হাতে তৈরি, মনে রাখার মতো।</div>
+    </div>
+    <div className="wrap" style={{paddingTop:'24px'}}>
+      <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.05rem',fontWeight:900,marginBottom:'14px'}}>উপলক্ষ বেছে নিন</div>
+      <div className="gift-occasions">
+        {GIFT_OCCASIONS.map(g=>(
+          <div key={g.id} className={`go-card ${occasion?.id===g.id?'selected':''}`} onClick={()=>setOccasion(g)}>
+            <span className="go-emoji">{g.emoji}</span>
+            <div className="go-name">{g.name}</div>
+            <div className="go-count">{g.count}</div>
+          </div>
+        ))}
+      </div>
+
+      {occasion && <>
+        <div className="gift-card-builder">
+          <div className="gcb-title">🎀 উপহার কার্ড তৈরি করুন</div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px'}}>
+            <div><label className="f-label">প্রাপকের নাম</label><input className="f-input" placeholder="যেমন: আম্মু" value={toName} onChange={e=>setToName(e.target.value)}/></div>
+            <div><label className="f-label">প্রেরকের নাম</label><input className="f-input" value={from} onChange={e=>setFrom(e.target.value)}/></div>
+            <div style={{gridColumn:'1/-1'}}><label className="f-label">বিশেষ বার্তা</label><input className="f-input" placeholder="আপনার হৃদয়ের কথা লিখুন..." value={msg} onChange={e=>setMsg(e.target.value)}/></div>
+          </div>
+          <div className="gift-preview">
+            <div className="gp-to">প্রিয়</div>
+            <div className="gp-name">{toName||'…'}</div>
+            <div className="gp-msg">"{msg||'আপনার জন্য একটি বিশেষ উপহার 🌺'}"</div>
+            <div className="gp-from">— {from}</div>
+            <div style={{marginTop:'10px',fontSize:'2rem'}}>{occasion.emoji}</div>
+          </div>
+        </div>
+        <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.05rem',fontWeight:900,marginBottom:'14px'}}>{occasion.emoji} {occasion.name}-এর জন্য পণ্য</div>
+        <div className="prod-grid">
+          {PRODS.slice(0,6).map(p=>(
+            <div key={p.id} className="prod-card" onClick={()=>{setViewProd(p);setPage('detail');window.scrollTo(0,0);}}>
+              <div className="pc-img" style={{background:p.bg}}>
+                <span style={{fontSize:'5rem'}}>{p.emoji}</span>
+                <div className="pc-zero">✓ ০% কমিশন</div>
+              </div>
+              <div className="pc-body">
+                <div className="pc-name">{p.name}</div>
+                <div className="pc-cat">{p.cat} · {p.loc}</div>
+                <div className="pc-foot">
+                  <div><div className="pc-price">৳{p.price}</div></div>
+                  <button className="btn btn-rose" style={{padding:'8px 14px',fontSize:'.76rem',borderRadius:'10px'}} onClick={e=>{e.stopPropagation();onAdd(p);toast.show(`${p.name} কার্টে যোগ হয়েছে!`,'🎁');}}>উপহার হিসেবে নিন 🎁</button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </>}
+    </div>
+  </div>;
+}
+
+/* ══ VOICE SEARCH ══ */
+function VoiceSearch({setPage,setViewProd,onAdd}){
+  const [state,setState]=useState('idle');
+  const [transcript,setTranscript]=useState('');
+  const [results,setResults]=useState([]);
+  const phrases=['নকশিকাঁথা ওড়না দেখাও','রাজশাহীর হস্তশিল্প','সৌন্দর্যের পণ্য কী আছে','ঈদের জন্য শাড়ি','৫০০ টাকার নিচে পণ্য'];
+  const startListening=()=>{
+    setState('listening');setTranscript('');setResults([]);
+    setTimeout(()=>{
+      setState('processing');
+      const picked=phrases[Math.floor(Math.random()*phrases.length)];
+      setTranscript(picked);
+      setTimeout(()=>{
+        setState('idle');
+        const q=picked.split(' ').find(w=>PRODS.some(p=>p.name.includes(w)||p.cat.includes(w)))||'হস্তশিল্প';
+        setResults(PRODS.filter(p=>p.name.includes(q)||p.cat.includes(q)||p.loc.includes(q)).slice(0,6));
+      },1200);
+    },2000);
+  };
+  return <div className="page">
+    <div className="voice-hero">
+      <div style={{fontSize:'.65rem',fontWeight:700,letterSpacing:'2px',textTransform:'uppercase',color:'#c084fc',marginBottom:'7px'}}>🎤 ভয়েস সার্চ</div>
+      <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.8rem',fontWeight:900,marginBottom:'6px'}}>বাংলায় বলুন, পণ্য খুঁজুন</div>
+      <div style={{fontSize:'.86rem',color:'rgba(255,255,255,.5)',lineHeight:1.7}}>টাইপ না করেও খুঁজতে পারবেন। শুধু মাইক্রোফোন বোতামে ক্লিক করুন।</div>
+      <div style={{display:'flex',flexDirection:'column',alignItems:'center',paddingBottom:'20px'}}>
+        <button className={`voice-btn ${state}`} onClick={state==='idle'?startListening:undefined}>
+          {state==='idle'?'🎤':state==='listening'?'🔴':'⏳'}
+        </button>
+        <div style={{fontSize:'.88rem',color:'rgba(255,255,255,.6)',textAlign:'center'}}>
+          {state==='idle'?'ক্লিক করে কথা বলুন':state==='listening'?'শুনছি…':'প্রক্রিয়া করছি…'}
+        </div>
+      </div>
+    </div>
+    <div className="voice-result" style={{padding:'16px 40px'}}>
+      {transcript ? <span>🎤 "{transcript}"</span> : <span style={{color:'rgba(26,8,0,.3)'}}>বলুন… যেমন: "নকশিকাঁথা ওড়না দেখাও"</span>}
+    </div>
+    <div className="voice-suggestions" style={{padding:'0 40px',marginBottom:'20px'}}>
+      {phrases.map(p=><button key={p} className="vs-btn" style={{background:'var(--soft)',border:'1px solid var(--border)',color:'var(--muted)',fontFamily:'Hind Siliguri,sans-serif'}} onClick={()=>{setTranscript(p);const q=p.split(' ').find(w=>PRODS.some(pr=>pr.name.includes(w)||pr.cat.includes(w)))||'হস্তশিল্প';setResults(PRODS.filter(pr=>pr.name.includes(q)||pr.cat.includes(q)).slice(0,6));}}>{p}</button>)}
+    </div>
+    {results.length>0 && (
+      <div style={{padding:'0 40px 40px'}}>
+        <div style={{fontFamily:'Noto Serif Bengali,serif',fontWeight:900,fontSize:'1.05rem',marginBottom:'14px'}}>ভয়েস সার্চের ফলাফল</div>
+        <div className="prod-grid">
+          {results.map(p=><ProdCard key={p.id} prod={p} onView={prod=>{setViewProd(prod);setPage('detail');window.scrollTo(0,0);}} onAdd={onAdd} fav={false} onFav={()=>{}}/>)}
+        </div>
+      </div>
+    )}
+  </div>;
+}
+
+/* ══ LIVE SELLING ══ */
+function LiveSelling({toast}){
+  const [isLive,setIsLive]=useState(false);
+  const [liveMsgs,setLiveMsgs]=useState(LIVE_MSGS_INIT);
+  const [viewers,setViewers]=useState(47);
+  const [pinned,setPinned]=useState(PRODS[0]);
+  const [liveInput,setLiveInput]=useState('');
+  const msgsEndRef=useRef(null);
+  useEffect(()=>{
+    if(!isLive) return;
+    const timer=setInterval(()=>{
+      setViewers(v=>v+Math.floor(Math.random()*3));
+      const autoMsgs=['সুন্দর! 😍','দাম কত?','অর্ডার করলাম 🛒','ভালো লাগছে 🌺','আর কী আছে?'];
+      const names=['সুমাইয়া','রেহানা','আমিনা','তাসলিমা','নাসরিন','শারমিন'];
+      const emojis=['👩','👩‍🍳','👩‍💼','👩','👩‍🦱'];
+      const bgs=['#fde8e8','#fdf3e8','#edf8ed','#f3e8fd','#fde8f3'];
+      const r=Math.floor(Math.random()*names.length);
+      const newMsg={id:Date.now(),user:names[r],emoji:emojis[r%emojis.length],bg:bgs[r%bgs.length],text:autoMsgs[Math.floor(Math.random()*autoMsgs.length)],highlight:Math.random()>0.7};
+      setLiveMsgs(p=>[...p.slice(-20),newMsg]);
+    },2500);
+    return ()=>clearInterval(timer);
+  },[isLive]);
+  useEffect(()=>msgsEndRef.current?.scrollIntoView({behavior:'smooth'}),[liveMsgs]);
+  const sendLive=()=>{
+    if(!liveInput.trim()) return;
+    setLiveMsgs(p=>[...p,{id:Date.now(),user:USER.name,emoji:'🌺',bg:'#fde8e8',text:liveInput,highlight:true}]);
+    setLiveInput('');
+  };
+  return <div className="page">
+    <div className="live-layout">
+      <div className="live-stream">
+        <div className="live-badge"><div className="live-dot"/>{isLive?'লাইভ চলছে':'লাইভ শুরু করুন'}</div>
+        <div className="live-views">👁️ {viewers} জন দেখছেন</div>
+        <div className="ls-placeholder">
+          <div className="ls-big-emoji">{pinned.emoji}</div>
+          <div style={{fontFamily:'Noto Serif Bengali,serif',fontSize:'1.1rem',fontWeight:900,marginBottom:'4px',textAlign:'center'}}>{isLive?pinned.name:'ক্যামেরা চালু করুন'}</div>
+          <div style={{fontSize:'.8rem',opacity:.55,textAlign:'center'}}>{isLive?`দাম: ৳${pinned.price}`:'লাইভ সেলিং শুরু করতে নিচের বোতামে ক্লিক করুন'}</div>
+        </div>
+        {isLive && (
+          <div className="live-product-pin">
+            <div style={{width:'38px',height:'38px',borderRadius:'9px',background:pinned.bg,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.2rem',flexShrink:0}}>{pinned.emoji}</div>
+            <div>
+              <div className="lpp-name">{pinned.name}</div>
+              <div className="lpp-price">৳{pinned.price}</div>
+            </div>
+          </div>
+        )}
+        <div className="live-controls">
+          <button className={`lc-btn ${isLive?'':'primary'}`} onClick={()=>{setIsLive(!isLive);toast.show(isLive?'লাইভ শেষ হয়েছে':'লাইভ শুরু হয়েছে! 🔴',isLive?'✅':'🔴');}}>
+            {isLive?'⏹️ লাইভ শেষ করুন':'🔴 লাইভ শুরু করুন'}
+          </button>
+          {isLive && <>
+            <button className="lc-btn" onClick={()=>toast.show('পণ্য পরিবর্তন করা হয়েছে','📦')}>📦 পণ্য পরিবর্তন</button>
+            <button className="lc-btn" onClick={()=>toast.show('ডিসকাউন্ট চালু হয়েছে! ⚡','⚡')}>⚡ ডিসকাউন্ট দিন</button>
+          </>}
+          <div style={{marginLeft:'auto',color:'rgba(255,255,255,.5)',fontSize:'.78rem'}}>{isLive?`${viewers} দর্শক`:'অফলাইন'}</div>
+        </div>
+      </div>
+      <div className="live-chat">
+        <div className="lc-hdr">
+          <div className="lc-title">লাইভ চ্যাট</div>
+          <span style={{fontSize:'.72rem',color:'var(--rose)',fontWeight:700}}>{viewers} জন</span>
+        </div>
+        <div className="live-msgs">
+          {liveMsgs.map(m=>(
+            <div key={m.id} className={`lm-item ${m.highlight?'highlight':''}`}>
+              <div className="lm-av" style={{background:m.bg}}>{m.emoji}</div>
+              <div><div className="lm-user">{m.user}</div><div className="lm-text">{m.text}</div></div>
+            </div>
+          ))}
+          <div ref={msgsEndRef}/>
+        </div>
+        <div className="live-products">
+          <div className="lp-title">পিন করা পণ্য</div>
+          {PRODS.slice(0,4).map(p=>(
+            <div key={p.id} className="lp-item" onClick={()=>setPinned(p)}>
+              <div className="lp-em" style={{background:p.bg}}>{p.emoji}</div>
+              <div style={{flex:1}}><div className="lp-name">{p.name.substring(0,20)}…</div><div className="lp-price">৳{p.price}</div></div>
+              <button className="lp-pin" onClick={e=>{e.stopPropagation();setPinned(p);toast.show(`${p.name} পিন করা হয়েছে`,'📌');}}>📌 পিন</button>
+            </div>
+          ))}
+        </div>
+        <div className="live-input">
+          <input className="li-ta" placeholder="লাইভে মেসেজ করুন..." value={liveInput} onChange={e=>setLiveInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')sendLive();}}/>
+          <button className="li-send" onClick={sendLive}>➤</button>
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══ ROOT APP ══ */
+const PAGES=[
+  {id:'home',label:'🏠 হোম'},
+  {id:'products',label:'🛍️ পণ্য'},
+  {id:'search',label:'🔍 সার্চ'},
+  {id:'reco',label:'✨ AI পরামর্শ'},
+  {id:'gifting',label:'🎁 উপহার'},
+  {id:'voice',label:'🎤 ভয়েস সার্চ'},
+  {id:'live',label:'🔴 লাইভ সেল'},
+  {id:'tracking',label:'📦 ট্র্যাকিং'},
+  {id:'notifications',label:'🔔 নোটিফিকেশন'},
+  {id:'chat',label:'💬 চ্যাট'},
+  {id:'checkout',label:'💳 চেকআউট'},
+  {id:'register',label:'📝 রেজিস্ট্রেশন'},
+  {id:'dashboard',label:'📊 ড্যাশবোর্ড'},
+];
+
+function App(){
+  const [page,setPage]=useState('home');
+  const [cart,setCart]=useState([]);
+  const [favs,setFavs]=useState([]);
+  const [viewProd,setViewProd]=useState(null);
+  const toast=useToast();
+
+  const onAdd=useCallback(prod=>{
+    setCart(p=>[...p,prod]);
+    toast.show(`${prod.name.substring(0,18)}… কার্টে যোগ হয়েছে!`,'🛒');
+  },[]);
+  const onFav=useCallback(id=>{
+    setFavs(p=>p.includes(id)?p.filter(f=>f!==id):[...p,id]);
+    toast.show(favs.includes(id)?'পছন্দ তালিকা থেকে সরানো হয়েছে':'পছন্দ তালিকায় যোগ হয়েছে! ❤️',favs.includes(id)?'💔':'❤️');
+  },[favs]);
+  const clearCart=useCallback(()=>setCart([]),[]);
+
+  return <div className="app-shell">
+    <nav className="nav">
+      <div className="nav-logo" onClick={()=>{setPage('home');window.scrollTo(0,0);}}>
+        <Logo/><div><div className="nl">আমার <span>দোকান</span></div></div>
+      </div>
+      <div className="nav-menu">
+        {PAGES.filter(p=>['home','products','search','reco','gifting','voice','live','tracking','notifications','chat','dashboard'].includes(p.id)).map(p=>(
+          <button key={p.id} className={`nm-btn ${page===p.id?'active':''}`} onClick={()=>{setPage(p.id);window.scrollTo(0,0);}}>{p.label}</button>
+        ))}
+      </div>
+      <div className="nav-right">
+        <button className="nav-icon" onClick={()=>{setPage('notifications');window.scrollTo(0,0);}}>🔔<div className="nav-dot"/></button>
+        <button className="nav-icon" style={{position:'relative'}} onClick={()=>{setPage('checkout');window.scrollTo(0,0);}}>
+          🛒{cart.length>0&&<div className="nav-dot" style={{background:'var(--green)'}}/>}
+        </button>
+        <div className="user-chip" onClick={()=>{setPage('dashboard');window.scrollTo(0,0);}}>
+          <div className="uc-av">{USER.avatar}</div>
+          <div className="uc-name">{USER.name}</div>
+        </div>
+      </div>
+    </nav>
+
+    {page==='home' && <Home setPage={setPage} setViewProd={setViewProd} onAdd={onAdd} cart={cart} favs={favs} onFav={onFav}/>}
+    {page==='products' && <Products setPage={setPage} setViewProd={setViewProd} onAdd={onAdd} favs={favs} onFav={onFav}/>}
+    {page==='detail' && <Detail prod={viewProd} setPage={setPage} onAdd={onAdd} toast={toast}/>}
+    {page==='checkout' && <Checkout cart={cart} setPage={setPage} clearCart={clearCart} toast={toast}/>}
+    {page==='register' && <Register setPage={setPage} toast={toast}/>}
+    {page==='dashboard' && <Dashboard toast={toast}/>}
+    {page==='tracking' && <Tracking/>}
+    {page==='notifications' && <Notifications/>}
+    {page==='chat' && <Chat/>}
+    {page==='search' && <Search setPage={setPage} setViewProd={setViewProd} onAdd={onAdd} favs={favs} onFav={onFav}/>}
+    {page==='reco' && <AIReco setPage={setPage} setViewProd={setViewProd} onAdd={onAdd}/>}
+    {page==='gifting' && <Gifting setPage={setPage} setViewProd={setViewProd} onAdd={onAdd} toast={toast}/>}
+    {page==='voice' && <VoiceSearch setPage={setPage} setViewProd={setViewProd} onAdd={onAdd}/>}
+    {page==='live' && <LiveSelling toast={toast}/>}
+
+    <Toasts toasts={toast.toasts}/>
+  </div>;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
